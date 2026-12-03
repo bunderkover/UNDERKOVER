@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>thrive companion concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday product pitch for a clinic CEO: warm, confident, specific
+   IDEA the app itself: a shipped-looking phone whose tab bar is the map of the whole product
+   PICTURE a working phone mock-up in the hero; tap a tab and the screen and the feature list follow
+   COLOUR Thrive's own: navy #2E3348 ground, yellow #FFD000 accent, cream #FCFAF0 page
+   TYPE Manrope throughout, as on thrivementalhealth.uk
+   LAYOUT laptop: title across, phone beside its navigation map; phone: title, phone, map, then bands */
+:root{color-scheme:light dark;--bg:light-dark(#FCFAF0,#161925);--ink:light-dark(#2E3348,#F3F0E4);--muted:light-dark(#5C6175,#B3B6C4);--card:light-dark(#fff,#22263A);--line:light-dark(#E6E0CC,#353A52);--hero:light-dark(#2E3348,#22263A);--y:#FFD000;--navy:#2E3348}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px);font-weight:800}
+h3{font-size:19px;font-weight:800}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:17px;color:var(--muted);max-width:62ch;margin-top:12px}
+.scroll{overflow-x:auto}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:var(--hero);color:#fff;padding:10px max(5vw,16px)}
+.nav .wrap{display:flex;align-items:center;gap:8px 22px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:20px;text-decoration:none;margin-right:auto}
+.logo i{width:14px;height:14px;border-radius:50%;background:var(--y)}
+.logo span{font-weight:500;color:#C9CCD8}
+.nav nav{display:flex;flex-wrap:wrap;gap:2px 18px}
+.nav nav a{text-decoration:none;font-weight:600;font-size:15px;color:#E3E5EE;padding:10px 0}
+.nav nav a:hover{color:var(--y)}
+.cta{background:var(--y);color:var(--navy);font-weight:800;border-radius:999px;padding:10px 18px;text-decoration:none;font-size:15px}
+@media(max-width:700px){.nav nav{order:3;width:100%;gap:0 16px}.nav nav a{padding:6px 0;font-size:14px}}
+</style>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#top"><i></i>thrive <span>companion</span></a>
+  <nav aria-label="Sections"><a href="#app">The app</a><a href="#why">Why</a><a href="#pathway">Pathway</a><a href="#v1">Version 1</a><a href="#v2">Version 2</a><a href="#model">Model</a><a href="#detail">Detail</a></nav>
+  <a class="cta" href="#next">Next step</a>
+</div></header>
+
+<style>
+.hero{background:var(--hero);color:#fff}
+.hero .meta{color:#C9CCD8;font-weight:600;font-size:15px}
+.hero h1{font-size:clamp(40px,6vw,64px);font-weight:800;margin-top:10px}
+.hero .sub{font-size:18px;color:#DADCE6;max-width:60ch;margin-top:14px}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.pills span{background:var(--y);color:var(--navy);font-weight:700;border-radius:999px;padding:8px 16px;font-size:15px}
+.show{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;margin-top:clamp(28px,4vw,48px)}
+.map h3{color:#fff}
+.map .hint{color:#C9CCD8;font-size:15px;margin-top:6px}
+.map ol{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.map li button{width:100%;text-align:left;display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 14px;align-items:start;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#fff;border-radius:16px;padding:14px 16px;min-height:44px;transition:background .2s,border-color .2s}
+.map li button svg{grid-row:span 2;width:40px;height:40px;padding:9px;border-radius:12px;background:rgba(255,255,255,.1);stroke:#fff}
+.map li b{font-size:17px}
+.map li small{color:#C9CCD8;font-size:15px;line-height:1.45}
+.map li small em{font-style:normal;color:var(--y);font-weight:600}
+.map li button[aria-pressed=true]{background:var(--y);border-color:var(--y);color:var(--navy)}
+.map li button[aria-pressed=true] small{color:#3A3F55}
+.map li button[aria-pressed=true] small em{color:var(--navy)}
+.map li button[aria-pressed=true] svg{background:var(--navy);stroke:var(--y)}
+.sample{color:#AEB2C2;font-size:13px;margin-top:12px}
+@media(max-width:860px){.show{grid-template-columns:minmax(0,1fr)}.phone-col{justify-self:center}}
+</style>
+<section class="band hero" id="top"><div class="wrap">
+  <p class="meta">Product concept for Max, December 2026</p>
+  <h1>Never miss what matters</h1>
+  <p class="sub">thrive companion reads your emails and messages, puts what matters in your diary and nudges you at the right moment. Built for ADHD and autistic brains.</p>
+  <div class="pills"><span>Free for a year with every assessment</span><span>Set up in two minutes</span><span>Private by design</span></div>
+
+  <div class="show" id="app">
+    <div class="phone-col">
+<style>
+.phone{width:min(330px,86vw);aspect-ratio:9/19;background:#0E1018;border-radius:46px;padding:11px;box-shadow:0 0 0 2px #3A3F55,0 30px 60px rgba(0,0,0,.35)}
+.scr{position:relative;height:100%;border-radius:36px;overflow:hidden;background:#FCFAF0;color:#2E3348;display:flex;flex-direction:column;font-size:14px;line-height:1.4}
+.sb{display:flex;justify-content:space-between;align-items:center;padding:12px 22px 4px;font-weight:700;font-size:13px}
+.sb svg{height:11px;fill:#2E3348}
+.isl{position:absolute;top:9px;left:50%;translate:-50% 0;width:92px;height:26px;border-radius:20px;background:#0E1018}
+.ah{display:flex;justify-content:space-between;align-items:center;padding:8px 18px 6px}
+.ah b{font-size:24px;font-weight:800;letter-spacing:-.02em}
+.ah span{width:32px;height:32px;border-radius:50%;background:#2E3348;color:#FFD000;display:grid;place-items:center;font-weight:800;font-size:13px}
+.body{flex:1;overflow-y:auto;padding:4px 14px 12px;display:none;scrollbar-width:none}
+.body.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.c{background:#fff;border-radius:16px;padding:12px 13px;margin-top:9px;box-shadow:0 1px 0 #ECE6D3}
+.c.y{background:#FFD000}
+.c.n{background:#2E3348;color:#fff}
+.c h4{margin:0;font-size:15px;font-weight:800;letter-spacing:-.01em}
+.c p{color:#5C6175;font-size:13px;margin-top:3px}
+.c.y p{color:#3A3F55}.c.n p{color:#C9CCD8}
+.src{font-size:12px!important;color:#8A8FA2!important;margin-top:6px!important}
+.row{display:flex;gap:10px;align-items:center}
+.ring{width:58px;height:58px;flex:none}
+.big{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.btns span{font-size:12px;font-weight:700;border-radius:999px;padding:6px 11px;background:#2E3348;color:#fff}
+.btns span.o{background:#F1ECDB;color:#2E3348}
+.li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid #EFE9D8;font-size:13px}
+.li:first-of-type{border-top:0}
+.li b{font-weight:800}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-top:4px;scrollbar-width:none}
+.chips span{flex:none;font-size:12px;font-weight:700;border-radius:999px;padding:6px 11px;background:#F1ECDB}
+.chips span:first-child{background:#2E3348;color:#fff}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;font-size:11px;font-weight:700;color:#8A8FA2;margin-top:6px}
+.week div{padding:6px 0;border-radius:10px}
+.week b{display:block;font-size:15px;color:#2E3348}
+.week .t{background:#2E3348;color:#C9CCD8}.week .t b{color:#FFD000}
+.steps{margin:6px 0 0;padding-left:18px;font-size:13px;color:#3A3F55}
+.v2{opacity:.6;border:1.5px dashed #C9C2AA;background:transparent;box-shadow:none}
+.cap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:9px}
+.cap div{background:#fff;border-radius:16px;padding:14px 12px;font-weight:800;font-size:14px;box-shadow:0 1px 0 #ECE6D3}
+.cap div small{display:block;font-weight:500;color:#5C6175;font-size:12px;margin-top:3px}
+.cap svg{width:26px;height:26px;stroke:#2E3348;fill:none;stroke-width:2;display:block;margin-bottom:8px}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#fff;border-top:1px solid #ECE6D3;padding:6px 6px 16px}
+.tabs button{background:none;border:0;display:grid;justify-items:center;gap:2px;font-size:10.5px;font-weight:700;color:#8A8FA2;padding:6px 0;min-height:44px}
+.tabs svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabs button[aria-selected=true]{color:#2E3348}
+.tabs button[aria-selected=true] svg{stroke:#2E3348}
+.tabs .add svg{width:44px;height:44px;margin-top:-18px;background:#FFD000;border-radius:50%;padding:10px;stroke:#2E3348;box-shadow:0 4px 10px rgba(46,51,72,.25)}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-today" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 3h6l1-3h5"/></symbol>
+  <symbol id="i-add" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-diary" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-care" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
+</svg>
+      <div class="phone" role="group" aria-label="App mock-up">
+        <div class="scr">
+          <div class="isl"></div>
+          <div class="sb"><span>8:35</span><svg viewBox="0 0 46 11" aria-hidden="true"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="6" rx="1"/><rect x="10" y="3" width="3" height="8" rx="1"/><rect x="15" y="0" width="3" height="11" rx="1"/><rect x="24" y="1" width="19" height="10" rx="3" fill="none" stroke="#2E3348"/><rect x="26" y="3" width="13" height="6" rx="1.5"/></svg></div>
+          <div class="ah"><b id="ttl">Today</b><span>AK</span></div>
+
+          <div class="body on" data-s="today">
+            <p style="color:#5C6175">Good morning, Alex. Three things today.</p>
+            <div class="c y"><div class="row"><svg class="ring" viewBox="0 0 58 58"><circle cx="29" cy="29" r="24" fill="none" stroke="rgba(46,51,72,.18)" stroke-width="7"/><circle cx="29" cy="29" r="24" fill="none" stroke="#2E3348" stroke-width="7" stroke-linecap="round" stroke-dasharray="150.8" stroke-dashoffset="98" transform="rotate(-90 29 29)"/><text x="29" y="34" text-anchor="middle" font-size="15" font-weight="800" fill="#2E3348">25m</text></svg><div><h4>Leave in 25 minutes</h4><p>Dentist at 9:00. Bring the medical form, it is in your bag list.</p></div></div></div>
+            <div class="c n"><h4>Free until 2:15</h4><p>3 h 10 min before school pick-up. One thing to do with it: compare car insurance, about 15 min.</p></div>
+            <div class="c"><div class="li"><b>Fri</b><span>Reply to Priya about the report</span></div><div class="li"><b>Tmrw</b><span>Pay school trip, £5 and packed lunch</span></div><div class="li"><b>18:00</b><span>Evening dose</span></div></div>
+          </div>
+
+          <div class="body" data-s="inbox">
+            <div class="chips"><span>All 4</span><span>Needs reply</span><span>Dates</span><span>Money</span></div>
+            <div class="c"><h4>School trip, Fri 11 Dec</h4><p>£5 and a packed lunch. Consent form due Wednesday.</p><p class="src">From the St Mary’s newsletter, forwarded</p><div class="btns"><span>Add to diary</span><span class="o">Break it down</span></div></div>
+            <div class="c"><h4>Priya needs a reply</h4><p>She is asking for the Q4 report by Friday. A short reply confirming is expected.</p><p class="src">Email from your manager</p><div class="btns"><span>Draft reply</span><span class="o">Check my tone</span></div></div>
+            <div class="c"><h4>Car insurance renews 20 Dec</h4><p>Auto-renews at £412. Compare before then to avoid paying more.</p><p class="src">Email from your insurer</p><div class="btns"><span>Remind me</span></div></div>
+            <div class="c"><h4>Swim moved to Thu 5pm</h4><p>Was 4pm. Your diary has been updated.</p><p class="src">WhatsApp, shared from the club group</p></div>
+          </div>
+
+          <div class="body" data-s="add">
+            <p style="color:#5C6175">Send it anything. thrive companion sorts it.</p>
+            <div class="cap">
+              <div><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/></svg>Forward an email<small>To your own thrive address</small></div>
+              <div><svg viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v7h14v-7"/></svg>Share<small>WhatsApp, texts, screenshots</small></div>
+              <div><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Snap a letter<small>School, NHS, bills</small></div>
+              <div><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Speak a note<small>Brain dump, sorted</small></div>
+            </div>
+            <div class="c n"><h4>Auto-forward in two minutes</h4><p>Pick school, GP and work senders once. Their emails arrive here without you lifting a finger.</p></div>
+          </div>
+
+          <div class="body" data-s="diary">
+            <div class="week"><div>M<b>7</b></div><div class="t">T<b>8</b></div><div>W<b>9</b></div><div>T<b>10</b></div><div>F<b>11</b></div><div>S<b>12</b></div><div>S<b>13</b></div></div>
+            <div class="c"><div class="li"><b>09:00</b><span>Dentist. Prep: medical form</span></div><div class="li"><b>14:15</b><span>Leave for school pick-up</span></div><div class="li"><b>18:00</b><span>Evening dose</span></div></div>
+            <div class="c"><h4>Tax return, broken down</h4><ol class="steps"><li>Find last year’s login, 5 min</li><li>Download your P60, 10 min</li><li>Gather expense receipts, 20 min</li><li>Fill in income section, 30 min</li></ol></div>
+            <p class="src" style="margin-top:9px">Saved to the calendar already on your phone</p>
+          </div>
+
+          <div class="body" data-s="care">
+            <div class="c n"><h4>Feedback session</h4><p>Tue 15 Dec, 10:30, Thistlemoor Medical Centre, Peterborough</p><div class="btns"><span style="background:#FFD000;color:#2E3348">Leave-by alert on</span><span class="o">Call 0333 335 7558</span></div></div>
+            <div class="c"><div class="li"><b>18:00</b><span>Evening dose, reminder on</span></div><div class="li"><b>5 days</b><span>Until your prescription runs out</span></div><div class="btns"><span>Ask Thrive to reorder</span></div></div>
+            <div class="c" style="border:1.5px solid #2E3348"><h4>Need help right now?</h4><p>Emergency: 999. NHS 111, mental health option. Samaritans 116 123, free, 24 hours. thrive is not an emergency service.</p></div>
+            <div class="c v2"><h4>Coming in version 2</h4><p>Book and reschedule here, plus side-effect check-ins sent to your prescriber.</p></div>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="App navigation">
+            <button role="tab" data-t="today" aria-selected="true"><svg><use href="#i-today"/></svg>Today</button>
+            <button role="tab" data-t="inbox" aria-selected="false"><svg><use href="#i-inbox"/></svg>Inbox</button>
+            <button role="tab" data-t="add" aria-selected="false" class="add" aria-label="Add"><svg><use href="#i-add"/></svg></button>
+            <button role="tab" data-t="diary" aria-selected="false"><svg><use href="#i-diary"/></svg>Diary</button>
+            <button role="tab" data-t="care" aria-selected="false"><svg><use href="#i-care"/></svg>Care</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="map">
+      <h3>How the app is organised</h3>
+      <p class="hint">Five tabs, one job each. Tap one here or on the phone.</p>
+      <ol>
+        <li><button data-go="today" aria-pressed="true"><svg><use href="#i-today"/></svg><b>Today</b><small>Morning brief, what’s next and when to leave. <em>Nudges that beat time blindness, Free until 2:15</em></small></button></li>
+        <li><button data-go="inbox" aria-pressed="false"><svg><use href="#i-inbox"/></svg><b>Inbox</b><small>Everything sent in, sorted into dates, to-dos and replies. <em>Decode and reply, Beat the ADHD tax</em></small></button></li>
+        <li><button data-go="add" aria-pressed="false"><svg><use href="#i-add"/></svg><b>Add</b><small>Forward, share, snap or speak, from anywhere. <em>Send it anything</em></small></button></li>
+        <li><button data-go="diary" aria-pressed="false"><svg><use href="#i-diary"/></svg><b>Diary</b><small>The calendar already on your phone, with prep and steps. <em>Straight into your diary, Break it down</em></small></button></li>
+        <li><button data-go="care" aria-pressed="false"><svg><use href="#i-care"/></svg><b>Care</b><small>Thrive appointments, medication and refills, your team and urgent help one tap away. <em>Thrive care basics, Help now</em></small></button></li>
+      </ol>
+      <p class="sample">App screens show sample content: Alex is a made-up patient.</p>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:28px}
+.quote{background:var(--y);color:var(--navy);border-radius:24px;padding:clamp(22px,3vw,34px)}
+.quote h3{font-size:clamp(24px,2.6vw,30px)}
+.quote p{margin-top:12px;font-size:17px}
+.fix{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;font-weight:700}
+.fix li{display:flex;gap:10px;align-items:baseline}
+.fix li::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--navy);translate:0 -1px}
+.sched{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:clamp(22px,3vw,34px)}
+.sched dl{margin:14px 0 0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:12px 18px}
+.sched dt{font-size:24px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.sched dd{margin:0;padding-top:5px;color:var(--muted)}
+@media(max-width:760px){.why{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){.fix{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="why"><div class="wrap">
+  <h2>Why patients will want it</h2>
+  <p class="lede">A diagnosis explains the struggle. The everyday part is still there: the missed appointment, the unopened email, the form found the day after.</p>
+  <div class="why">
+    <div class="quote">
+      <h3>“We don’t diagnose and disappear.” Now that’s true every day.</h3>
+      <p>Thrive’s own promise, in every patient’s pocket.</p>
+      <ul class="fix"><li>Missed appointments</li><li>Unopened emails</li><li>Leaving late</li><li>Forgotten forms</li><li>Unclear messages</li><li>Running out of meds</li></ul>
+    </div>
+    <div class="sched">
+      <h3>A day with thrive companion</h3>
+      <dl>
+        <dt>07:30</dt><dd>Morning brief: three things today</dd>
+        <dt>08:35</dt><dd>Leave in 25 minutes for the dentist. Bring the form</dd>
+        <dt>12:15</dt><dd>Priya wants the report Friday. Reply drafted, tone checked</dd>
+        <dt>18:00</dt><dd>Prescription runs out in 5 days. Tap to ask Thrive</dd>
+        <dt>20:30</dt><dd>Due tomorrow: school trip form and £5</dd>
+      </dl>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.path{background:var(--card);border-block:1px solid var(--line)}
+.steps6{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;counter-reset:s}
+.steps6 li{position:relative;padding-top:58px}
+.steps6 li::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:0;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:var(--y);font-weight:800;font-size:18px}
+.steps6 li::after{content:"";position:absolute;top:20px;left:52px;right:-6px;height:4px;border-radius:2px;background:var(--y)}
+.steps6 li:last-child::after{display:none}
+.steps6 h3{font-size:18px}
+.steps6 q{display:block;color:var(--muted);font-size:14px;line-height:1.45;margin-top:6px;quotes:none}
+.steps6 p{margin-top:10px;font-size:15px;line-height:1.45;font-weight:600}
+.v{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:2px 8px;margin-right:4px;background:var(--y);color:var(--navy);white-space:nowrap}
+.v.two{background:var(--navy);color:#fff}
+.v.pub{background:transparent;color:var(--ink);border:1.5px solid currentColor}
+@media(max-width:1000px){.steps6{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:26px}.steps6 li:nth-child(3)::after{display:none}}
+@media(max-width:560px){.steps6{grid-template-columns:minmax(0,1fr)}.steps6 li{padding:0 0 0 60px;min-height:44px}.steps6 li::after{display:none}}
+</style>
+<section class="band path" id="pathway"><div class="wrap">
+  <h2>Companion across the thrive pathway</h2>
+  <p class="lede">“Most providers stop at diagnosis. We don’t.” The app is how patients feel that between appointments, at every step of Thrive’s own pathway.</p>
+  <ol class="steps6">
+    <li><h3>Talk to us</h3><q>We guide you to the right expert. Book directly. No GP referral needed.</q><p><span class="v pub">Public</span>The public version links to the find-the-right-starting-point check</p></li>
+    <li><h3>Assessment</h3><q>An in-depth assessment by a team of specialists, not one person working alone.</q><p><span class="v">V1</span>Every appointment in the diary, with prep lists and leave-now nudges</p></li>
+    <li><h3>Diagnosis</h3><q>A clear, detailed report you can share with your GP, school or employer.</q><p><span class="v">V1</span>Feedback session reminder, then next steps broken into small tasks</p></li>
+    <li><h3>Treatment</h3><q>Treatment if it’s right for you, started and monitored by a consultant psychiatrist.</q><p><span class="v">V1</span>Medication reminders and refill alerts <span class="v two">V2</span>Check-ins to the prescriber</p></li>
+    <li><h3>Support</h3><q>Coaching, CBT and parent training.</q><p><span class="v">V1</span>Session reminders <span class="v two">V2</span>Focus together, hosted by Thrive coaches</p></li>
+    <li><h3>Ongoing care</h3><q>Regular check-ins with a clinical team that doesn’t disappear.</q><p><span class="v">V1</span>Reviews and repeat prescriptions all year, then the annual plan</p></li>
+  </ol>
+</div></section>
+
+<style>
+.v1{background:var(--hero);color:#fff}
+.v1 .lede{color:#C9CCD8}
+.tag{display:inline-block;background:var(--y);color:var(--navy);font-weight:800;border-radius:999px;padding:5px 14px;font-size:14px;margin-bottom:14px}
+.cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:28px}
+.col{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:20px;padding:18px}
+.col header{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;color:var(--y)}
+.col header svg{width:26px;height:26px;stroke:var(--y);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.col h4{margin:16px 0 0;font-size:16px;font-weight:800}
+.col p{color:#C9CCD8;font-size:15px;margin-top:4px;line-height:1.45}
+.note{margin-top:22px;color:#DADCE6;max-width:80ch}
+.note b{color:var(--y)}
+@media(max-width:1000px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.cols{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band v1" id="v1"><div class="wrap">
+  <span class="tag">Version 1, a four-month build</span>
+  <h2>Everything needed to launch</h2>
+  <p class="lede">Built on the phone’s own tools, so no third-party security reviews. The best of Tiimo and Goblin Tools, joined up with the inbox and Thrive care.</p>
+  <div class="cols">
+    <div class="col"><header><svg><use href="#i-today"/></svg>Today</header>
+      <h4>Nudges that beat time blindness</h4><p>“Leave in 25 minutes”, night-before prep lists and a lock screen countdown.</p>
+      <h4>Free until 2:15</h4><p>The real free time before an appointment, to ease “waiting mode”.</p></div>
+    <div class="col"><header><svg><use href="#i-inbox"/></svg>Inbox</header>
+      <h4>Decode and reply</h4><p>What a message really asks, whether to reply, and a tone check on your draft.</p>
+      <h4>Beat the ADHD tax</h4><p>Bills, renewals and returns caught before the late fee.</p></div>
+    <div class="col"><header><svg><use href="#i-add"/></svg>Add</header>
+      <h4>Send it anything</h4><p>Forward emails, share WhatsApps and screenshots, snap letters, speak a note. Guided auto-forward for school, GP and work.</p></div>
+    <div class="col"><header><svg><use href="#i-diary"/></svg>Diary</header>
+      <h4>Straight into your diary</h4><p>Dates and to-dos added to the calendar already on the phone, in one tap.</p>
+      <h4>Break it down</h4><p>Big jobs become small first steps, each with a time estimate.</p></div>
+    <div class="col"><header><svg><use href="#i-care"/></svg>Care</header>
+      <h4>Thrive care basics</h4><p>Appointment and medication reminders, refill alerts, one tap to the Thrive team.</p>
+      <h4>Help now</h4><p>Thrive’s urgent help list always one tap away: 999, NHS 111 and Samaritans.</p></div>
+  </div>
+  <p class="note"><b>In both versions:</b> calm by design, with a low-sensory look, your choice of alert, large text, screen reader support and no ads. Wins without guilt: small celebrations, no punishing streaks.</p>
+</div></section>
+
+<style>
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:18px;overflow:hidden;font-size:15px}
+th{background:var(--y);color:var(--navy);text-align:left;font-size:14px;font-weight:800;padding:11px 14px}
+td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:800}
+td.need{color:var(--muted)}
+.tw{margin-top:26px;border-radius:18px;border:1px solid var(--line)}
+@media(max-width:600px){table{font-size:14px}th,td{padding:8px 10px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-top:1px solid var(--line)}.stack td{border:0;padding:3px 12px;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px}.stack td::before{content:attr(data-l);font-weight:700;color:var(--muted)}}
+</style>
+<section class="band" id="v2"><div class="wrap">
+  <h2>Version 2: the full companion</h2>
+  <p class="lede">Direct inbox access, clinical links and community. Each needs an approval or extra safeguards, so it follows once version 1 is live, with the approvals started in parallel.</p>
+  <div class="tw scroll"><table class="stack">
+    <thead><tr><th>Feature</th><th>What it does</th><th>Needs</th></tr></thead>
+    <tbody>
+      <tr><td>Connects in one tap</td><td>Sign in with Google or Microsoft and it reads the inbox directly. No forwarding</td><td class="need">Google’s annual security assessment</td></tr>
+      <tr><td>Titration check-ins</td><td>Side-effect and symptom check-ins between reviews, sent to the prescriber</td><td class="need">Clinical sign-off and patient record links</td></tr>
+      <tr><td>Book and reschedule</td><td>See, book and move Thrive appointments without a phone call</td><td class="need">Integration with Thrive’s booking system</td></tr>
+      <tr><td>Focus together</td><td>Drop-in body doubling sessions with other patients, hosted by Thrive coaches</td><td class="need">Safeguarding and moderation policies</td></tr>
+      <tr><td>Family mode</td><td>School emails, forms, kit and payments, shared with a partner</td><td class="need">Shared accounts and children’s data rules</td></tr>
+      <tr><td>Heads-up on changes</td><td>Spots when plans move and warns early, with time to adjust</td><td class="need">Event history built up in version 1</td></tr>
+      <tr><td>Plan around energy</td><td>A ten-second energy check. Low-battery days get a lighter plan</td><td class="need">Version 1 usage data to tune it</td></tr>
+      <tr><td>On your wrist</td><td>Countdowns and gentle taps on Apple Watch and other wearables</td><td class="need">Separate watch apps</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<style>
+.model{background:var(--y);color:var(--navy)}
+.model .lede{color:#3A3F55}
+.route{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:34px}
+.route::before{content:"";position:absolute;left:25px;right:calc(33.333% - 31px);top:22px;height:6px;border-radius:3px;background:var(--navy)}
+.stop{position:relative}
+.stop i{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--navy);color:var(--y);font-style:normal;font-weight:800;font-size:20px;border:5px solid var(--y)}
+.stop h3{margin-top:14px;font-size:21px}
+.stop p{margin-top:6px}
+.stop small{display:block;margin-top:10px;font-weight:700;font-size:14px;color:#4A4F66}
+.works{margin-top:30px;background:var(--navy);color:#fff;border-radius:20px;padding:20px 24px}
+.works b{color:var(--y)}
+@media(max-width:700px){.route{grid-template-columns:minmax(0,1fr)}.route::before{left:22px;right:auto;top:8px;bottom:8px;width:6px;height:auto}.stop{padding-left:68px}.stop i{position:absolute;left:0;top:0}.stop h3{margin-top:10px}}
+</style>
+<section class="band model" id="model"><div class="wrap">
+  <h2>Business model and growth</h2>
+  <p class="lede">Free first, to earn the habit. Paid once it has proved itself. Then the public, with Thrive as the natural next step.</p>
+  <div class="route">
+    <div class="stop"><i>1</i><h3>Free with every assessment</h3><p>Version 1 included for 12 months for every Thrive patient, through diagnosis, titration and beyond.</p><small>Measure: activation, weekly use, missed appointments</small></div>
+    <div class="stop"><i>2</i><h3>Annual fee after year one</h3><p>Patients keep it for an annual fee, priced against Tiimo (about $48 a year) and dubbii (£49.99 a year).</p><small>Measure: renewal rate</small></div>
+    <div class="stop"><i>3</i><h3>Open to the public</h3><p>A free core version for anyone, the full app on the annual plan, and a route to book a Thrive assessment.</p><small>Measure: downloads, paid conversion, bookings from the app</small></div>
+  </div>
+  <p class="works"><b>Why it works for Thrive:</b> fewer missed £1,450 assessment slots, patients stay in ongoing care, recurring revenue and a front door to assessments. Inbox data is never used for marketing.</p>
+</div></section>
+
+<style>
+.grid2{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:26px;align-items:start}
+.grid2 h3{margin-bottom:12px}
+.grid2 .tw{margin-top:0}
+.grid2 .tw+h3{margin-top:28px}
+.small{color:var(--muted);font-size:14px;margin-top:10px}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="detail"><div class="wrap">
+  <h2>The detail</h2>
+  <p class="lede">Each competitor does one part well. None I found joins the inbox, neurodivergent tools and clinical care.</p>
+  <div class="grid2">
+    <div>
+      <h3>Who else does this</h3>
+      <div class="tw scroll"><table class="stack">
+        <thead><tr><th>App</th><th>What it does</th><th>Price</th></tr></thead>
+        <tbody>
+          <tr><td>Google</td><td>Gmail “Add to calendar”; CC family agent</td><td>Paid plans; CC free, US only</td></tr>
+          <tr><td>Grok Bot</td><td>General agent, DIY email-to-diary bots</td><td>From $30/month</td></tr>
+          <tr><td>Saner.AI</td><td>ADHD notes, email, tasks, calendar</td><td>Free, $12 or $20/month</td></tr>
+          <tr><td>Tiimo</td><td>ADHD and autism planner, no inbox</td><td>Free, Pro about $48/year</td></tr>
+          <tr><td>Goblin Tools</td><td>Task breakdown and tone tools</td><td>Free site, small app fee</td></tr>
+          <tr><td>Fambot</td><td>Family assistant, school email</td><td>$20/month</td></tr>
+        </tbody>
+      </table></div>
+      <p class="small">Prices from public listings, checked 3 December 2026.</p>
+    </div>
+    <div>
+      <h3>Running costs we know</h3>
+      <div class="tw scroll"><table class="stack">
+        <thead><tr><th>Item</th><th>Cost</th></tr></thead>
+        <tbody>
+          <tr><td>AI</td><td>Under $1 per user a month at Claude Haiku 5.5 published rates</td></tr>
+          <tr><td>Gmail direct, v2</td><td>Annual independent security assessment, required by Google. Version 1 avoids it</td></tr>
+        </tbody>
+      </table></div>
+      <h3>What to plan for</h3>
+      <div class="tw scroll"><table class="stack">
+        <thead><tr><th>Limitation</th><th>How we handle it</th></tr></thead>
+        <tbody>
+          <tr><td>iPhone texts, WhatsApp</td><td>Can’t be read automatically, so one-tap share and screenshot reading</td></tr>
+          <tr><td>Health data</td><td>UK GDPR special category: DPIA, consent, kept apart from records</td></tr>
+          <tr><td>Hidden email instructions</td><td>AI only reads and suggests. Nothing is sent or added without a tap</td></tr>
+          <tr><td>Medical device rules</td><td>Position as an organisation tool, not a treatment</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.next{background:var(--hero);color:#fff}
+.next .box{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:center}
+.next p{color:#DADCE6;font-size:18px;margin-top:12px;max-width:62ch}
+.next .ask{background:var(--y);color:var(--navy);font-weight:800;border-radius:999px;padding:16px 26px;font-size:18px;white-space:nowrap}
+footer{padding:22px max(5vw,16px) 30px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:6px 24px;justify-content:space-between}
+@media(max-width:700px){.next .box{grid-template-columns:minmax(0,1fr)}.next .ask{justify-self:start}}
+</style>
+<section class="band next" id="next"><div class="wrap box">
+  <div><h2>Next step</h2><p>I scope version 1 and get two agency quotes, and we start the version 2 approvals in parallel. Private beta with 100 patients, then every new assessment.</p></div>
+  <span class="ask">Shall I go ahead?</span>
+</div></section>
+<footer><div class="wrap"><span>thrive companion is a working name. Concept by Bruce Salamon for Thrive Mental Health. Pathway, clinic and urgent help content from thrivementalhealth.uk, used with permission.</span><span>App screens and patient names are sample content.</span></div></footer>
+
+<script>
+{
+const titles={today:"Today",inbox:"Inbox",add:"Add",diary:"Diary",care:"Care"};
+const tabs=[...document.querySelectorAll('.tabs button')];
+const goes=[...document.querySelectorAll('[data-go]')];
+const screens=[...document.querySelectorAll('.body[data-s]')];
+const ttl=document.getElementById('ttl');
+const show=k=>{
+  screens.forEach(s=>s.classList.toggle('on',s.dataset.s===k));
+  tabs.forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===k)));
+  goes.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.go===k)));
+  ttl.textContent=titles[k];
+};
+tabs.forEach(b=>b.addEventListener('click',()=>show(b.dataset.t)));
+goes.forEach(b=>b.addEventListener('click',()=>show(b.dataset.go)));
+const label=()=>{for(const t of document.querySelectorAll('table.stack')){const h=[...t.querySelectorAll('thead th')].map(x=>x.textContent);for(const r of t.querySelectorAll('tbody tr'))[...r.cells].forEach((c,i)=>c.dataset.l=h[i]||'')}};
+label();
+}
+</script>
+</body>
+</html>
