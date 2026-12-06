@@ -233,7 +233,7 @@ const fresh = (pk, onb) => {
   const p = P[pk];
   return {pk, onb, step: 0, tab: 'today', sub: null, profile: p.profile, name: p.name, code: '', codeOk: false, codeErr: false, consent: false, mail: null,
     senders: {school: true, gp: true, work: false}, cal: true, alert: 'Vibration', calm: p.calm, done: {}, steps: {}, handled: {}, filter: 'All',
-    diary: p.diary.map(d => ({day: d[0], time: d[1], text: d[2], note: d[3], isNew: false, gone: false})), day: 'Tue 8', tone: 'Neutral', start: Date.now()};
+    rad: {}, adj: {}, spots: [['Passport', 'Desk drawer, left side', '3 Nov'], ['Spare car key', 'Hook inside the airing cupboard', '12 Oct'], ['School consent form', 'Kitchen windowsill', 'today']], notes: TX[pk].notes.slice(), extra: [], diary: p.diary.map(d => ({day: d[0], time: d[1], text: d[2], note: d[3], isNew: false, gone: false})), day: 'Tue 8', tone: 'Neutral', start: Date.now()};
 };
 const toast = m => {toastEl.textContent = m; toastEl.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove('on'), 2200);};
 const per = () => P[S.pk];
@@ -307,7 +307,8 @@ function today() {
   ${change}
   <div class="c n"><h3>Free until ${p.free.until}</h3><p>${p.free.len} before ${esc(p.free.before)}. One thing that fits: ${esc(p.free.idea.toLowerCase())}, about ${p.free.mins}.</p><div class="btns"><button class="b y" data-a="toast" data-v="Focus timer started: ${p.free.mins} (demo)">Start ${p.free.mins}</button></div></div>
   <div class="c">${p.today.map((t, i) => `<button class="li ${S.done['t' + i] ? 'done' : ''}" data-a="done" data-v="t${i}" style="width:100%;text-align:left">${tick()}<b>${t[0]}</b><span>${esc(t[1])}</span></button>`).join('')}
-  ${all ? `<div class="cele"><b>All done for today</b><p>Nice one, ${esc(S.name)}. No streaks to keep, just a good day.</p></div>` : ''}</div>`;
+  ${S.extra.map((t, i) => `<button class="li ${S.done['x' + i] ? 'done' : ''}" data-a="done" data-v="x${i}" style="width:100%;text-align:left">${tick()}<b>Today</b><span>${esc(t)}<span class="tagn">New</span></span></button>`).join('')}
+  ${all ? `<div class="cele"><b>All done for today</b><p>Nice one, ${esc(S.name)}. No streaks to keep, just a good day.</p></div>` : ''}</div>${favGrid()}`;
 }
 function inbox() {
   const p = per(), items = p.inbox.filter(x => !S.handled[x.id] && (S.filter === 'All' || x.tag === S.filter));
@@ -332,6 +333,7 @@ function add() {
     <button data-a="cap" data-v="photo">${icon('i-cam', 'ic')}Snap a letter<small>School, NHS, bills</small></button>
     <button data-a="cap" data-v="voice">${icon('i-mic', 'ic')}Speak a note<small>A brain dump, sorted</small></button>
   </div>
+  <button class="c y" data-a="tool" data-v="dump" style="display:block;width:100%;text-align:left"><h3>Brain dump to plan</h3><p>Everything on your mind, sorted into today, this week, later and not mine.</p></button>
   <div class="c n"><h3>Auto-forward is on</h3><p>School, GP and any sender you pick arrive here on their own. Change them in Settings.</p></div>`;
 }
 function diary() {
@@ -353,6 +355,7 @@ function care() {
   ${c.meds ? `<div class="c"><div class="kind">Medication</div><div class="li" style="grid-template-columns:56px minmax(0,1fr)"><b>08:00</b><span>Morning dose, reminder on</span></div><div class="li" style="grid-template-columns:56px minmax(0,1fr)"><b>18:00</b><span>Evening dose, reminder on</span></div><div class="li" style="grid-template-columns:56px minmax(0,1fr)"><b>5 days</b><span>Until your prescription runs out</span></div><div class="btns"><button class="b" data-a="reorder">${S.reordered ? 'Request sent' : 'Ask Thrive to reorder'}</button></div></div>`
   : `<div class="c"><div class="kind">Support</div><h3>Coaching, every other Wednesday</h3><p>Next session Wed 16 Dec, 16:00, online. We will remind you the day before and 30 minutes before.</p></div>`}
   <div class="c"><div class="kind">Your Thrive team</div><p>Questions about your care? Call 0333 335 7558 or send a message, and the patient support team will get back to you.</p><div class="btns"><button class="b o" data-a="toast" data-v="Message to your Thrive team (demo)">Message the team</button></div></div>
+  <div class="cap"><button data-a="tool" data-v="appt" style="min-height:96px">Session notes<small>${S.notes.length} notes for your next review</small></button><button data-a="tool" data-v="med" style="min-height:96px">How I’m doing<small>Today’s ten-second check-in</small></button></div>
   <button class="c" data-a="sub" data-v="help" style="display:block;width:100%;text-align:left;border:1.5px solid var(--navy)"><h3>Need help right now?</h3><p>Urgent help numbers, one tap away.</p></button>`;
 }
 
@@ -364,6 +367,7 @@ function subView() {
     return ['Up next', `<div class="c y"><div class="row">${ring()}<div><h3>${esc(n.title)}, ${n.time}</h3><p>${esc(n.where)}</p></div></div></div>
     <div class="c"><dl class="kv"><dt>Leave by</dt><dd>In <span id="cd2">${Math.ceil(leftSecs() / 60)}</span> minutes</dd><dt>Getting there</dt><dd>${esc(n.travel)}</dd><dt>Nudges</dt><dd>${S.alert}: 10 minutes before you need to leave, then when it’s time</dd></dl></div>
     <p class="dh">Bring with you</p><div class="c">${n.prep.map((t, i) => `<button class="li ${S.done['p' + i] ? 'done' : ''}" data-a="done" data-v="p${i}" style="width:100%;text-align:left;grid-template-columns:30px minmax(0,1fr)">${tick()}<span>${esc(t)}</span></button>`).join('')}</div>
+    <div class="c"><div class="kind">Sensory notes</div><p>${esc(TX[S.pk].places[0][1])}</p></div><div class="btns"><button class="b" data-a="tool" data-v="prep">What to expect</button></div>
     <p class="mini">From your diary and a reminder email</p>`];
   }
   if (v === 'job') {
@@ -384,7 +388,7 @@ function subView() {
   return [S.profile === 'adhd' ? 'Reply' : 'Decode', `<div class="c"><div class="kind">The message</div><div class="quote">${esc(x.msg)}</div><p class="src">From: ${esc(x.src)}</p></div>
     <div class="c"><div class="kind">In plain words</div><dl class="kv"><dt>They want</dt><dd>${esc(x.want)}</dd><dt>Reply needed</dt><dd>${esc(x.need)}</dd><dt>By</dt><dd>${esc(x.by)}</dd></dl></div>
     <div class="c"><div class="kind">Your draft</div><div class="chips">${Object.keys(x.drafts).map(t => `<button data-a="tone" data-v="${t}" aria-pressed="${S.tone === t}">${t}</button>`).join('')}</div>
-    <div class="draft">${esc(x.drafts[S.tone] || x.drafts.Neutral)}</div>
+    <div class="draft">${esc(x.drafts[S.tone] || x.drafts.Neutral)}</div><p class="src">How it lands: ${({Neutral: 'clear and polite', Warmer: 'friendly and keen', Firmer: 'direct and confident, could read as brisk', Shorter: 'very brief, fine for someone you know well'})[S.tone]}</p>
     <div class="btns"><button class="b" data-a="send" data-v="${x.id}">Open in my mail app</button></div></div>
     <p class="mini">Nothing is sent without your tap</p>`];
 }
@@ -412,6 +416,179 @@ function settings() {
     <button class="big o" data-a="restart">Restart the demo</button>`];
 }
 
+/* ---------- toolkit ---------- */
+const TOOLS = [
+  ['dump', 'Brain dump to plan', 'Empty your head, get a plan', 'adhd'],
+  ['est', 'Time estimator', 'How long things really take you', 'adhd'],
+  ['hyper', 'Hyperfocus guard', 'A nudge before you lose the afternoon', 'adhd'],
+  ['trans', 'Transition timer', 'Five minutes to switch tasks', 'adhd'],
+  ['spots', 'Where did I put it', 'Snap where you left things', 'adhd'],
+  ['dopa', 'Dopamine menu', 'Quick rewards and resets', 'adhd'],
+  ['radar', 'Admin radar', 'Subscriptions, trials and renewals', 'adhd'],
+  ['scripts', 'Social scripts', 'Words for calls and awkward moments', 'autism'],
+  ['prep', 'Meeting prep', 'Know what to expect', 'autism'],
+  ['places', 'Sensory plans', 'Tips for the places you go', 'autism'],
+  ['energy', 'Energy check', 'Spot overload before it hits', 'autism'],
+  ['card', 'Shutdown card', 'One tap: quiet, please', 'autism'],
+  ['routine', 'Routines', 'Your day, step by step', 'autism'],
+  ['tone', 'Tone check', 'How your message will land', 'both'],
+  ['appt', 'Thrive session notes', 'Ready for your next review', 'both'],
+  ['work', 'Work adjustments', 'Ask for what helps', 'both'],
+  ['med', 'How I’m doing', 'Mood, sleep and focus each day', 'both'],
+  ['focus', 'Focus together', 'Work alongside others', 'both']
+];
+const FAV = {adhd: ['dump', 'est', 'hyper', 'dopa'], autism: ['scripts', 'prep', 'energy', 'routine'], both: ['dump', 'scripts', 'energy', 'appt']};
+const TX = {
+  alex: {
+    dump: 'ring mum back today\npay the window cleaner\nfind a present for Leo’s party Saturday\nchase the MOT this week\nsort the garage\npartner to book the vet\nreply to Priya now',
+    prep: {who: 'Receptionist, then the dentist and a nurse', fmt: 'Check-up in the chair', len: 'About 20 minutes', steps: ['Check in at the desk with your name', 'Wait, usually 5 to 10 minutes', 'Check-up, then any questions', 'Book the next one at the desk, or later in the app'], leave: 'Once you’ve booked, or said you’ll book later, you can go'},
+    places: [['Bright Smile Dental', 'Bright light over the chair: sunglasses are fine. Quietest before 10am.'], ['Riverside pool', 'Loudest 4pm to 6pm. Changing rooms are quieter at the far end.'], ['Supermarket, Lincoln Road', 'Quietest Tuesday and Wednesday mornings. Self-checkout by the exit.']],
+    radar: [['Streaming service', '£10.99 a month', 'Renews 18 Dec'], ['Gym membership', '£34 a month', 'Not used since September'], ['Photo app free trial', 'Ends 12 Dec', 'Then £4.99 a month'], ['Car insurance', '£412 a year', 'Renews 20 Dec'], ['Phone contract', '£28 a month', 'Contract ends January: you can switch']],
+    notes: ['Sleep worse since the dose change', 'Ask about taking it earlier in the day'],
+    routine: [['07:00', 'Wake up, lights on'], ['07:05', 'Morning dose with water'], ['07:15', 'Shower'], ['07:35', 'Breakfast'], ['08:00', 'Kids’ bags: PE kit, reading folder'], ['08:20', 'Keys, phone, wallet'], ['08:35', 'Leave']],
+    rnote: 'Thursday is different: swimming moved to 17:00, so the evening routine starts 30 minutes later.',
+    work: 'flexible start'
+  },
+  sam: {
+    dump: 'email landlord about the boiler today\nbook a haircut\ncheck payslip this week\nreturn library books by Friday\nlearn to cook risotto\nflatmate to buy bin bags',
+    prep: {who: 'Receptionist, then the GP', fmt: 'Face to face, in a consultation room', len: 'About 10 minutes', steps: ['Check in at the screen or the desk', 'Wait until your name shows on the screen', 'Say your most important question first', 'Ask: what happens next?'], leave: 'When the GP says “anything else?”, it’s fine to say “no, thank you” and leave'},
+    places: [['Riverside Surgery', 'The waiting room TV is loud. Seats by the window are quieter. Names show on a screen.'], ['Office, 2nd floor', 'Quiet room on the left, book it at reception. Lights dimmer after 4pm.'], ['Supermarket, Lincoln Road', 'Quietest Tuesday and Wednesday mornings. Self-checkout by the exit.']],
+    radar: [['Streaming service', '£10.99 a month', 'Renews 18 Dec'], ['Language app trial', 'Ends 14 Dec', 'Then £9.99 a month'], ['Council tax', '£142 a month', 'Next due 15 Dec'], ['Phone contract', '£22 a month', 'Ends March']],
+    notes: ['Work meetings are the hardest part of the week', 'Ask about a letter for a workplace assessment'],
+    routine: [['07:30', 'Wake up, same alarm sound'], ['07:35', 'Shower'], ['07:55', 'Breakfast: porridge'], ['08:15', 'Check today’s plan'], ['08:40', 'Headphones, badge, laptop'], ['08:50', 'Start work']],
+    rnote: 'Tuesday is different: GP at 11:15, so the focus block moves to 14:00.',
+    work: 'written notes after meetings'
+  }
+};
+const SCRIPTS = [
+  ['Calling the GP', 'Hello, my name is {n}. I’d like to book an appointment with a GP, please. It’s about {reason}. I can do weekday mornings. What’s the first appointment you have?'],
+  ['Returning an item', 'Hi, I’d like to return these. I bought them on {date} and I have the receipt on my phone. I’d like a refund to my card, please.'],
+  ['Saying no to extra work', 'Thanks for thinking of me. I can’t take this on this week without moving something else. Which would you like me to drop?'],
+  ['Asking for a quieter seat', 'Would it be possible to sit somewhere quieter? Noise makes it hard for me to concentrate. Thank you.'],
+  ['Leaving a social event', 'I’ve really enjoyed this, but I’m going to head off now. Thanks for inviting me.']
+];
+const DOPA = [['Five minutes', ['Favourite song, loud', 'Step outside for fresh air', 'Make a proper coffee']], ['Fifteen minutes', ['Walk round the block', 'A chapter of your book', 'Text a friend']], ['Bigger treat', ['Takeaway on Friday', 'New game once the big job is done']]];
+const ADJ = ['Noise-cancelling headphones', 'Written notes after meetings', 'Flexible start time', 'A quiet space to work', 'Regular short check-ins', 'Agendas before meetings'];
+const toneCheck = t => {
+  const r = [];
+  if (/!!|\?\?/.test(t)) r.push(['Double punctuation', 'Can read as stressed or impatient. Try one mark.']);
+  if (/\bASAP\b|urgent/i.test(t)) r.push(['“ASAP”', 'Sounds like pressure. Give a date instead, such as “by Thursday”.']);
+  if (/\bsorry\b/i.test(t)) r.push(['“Sorry”', 'You don’t need to apologise for asking. Try “thanks for looking at this”.']);
+  if (/\bjust\b/i.test(t)) r.push(['“Just”', 'Makes the ask sound smaller than it is. Fine to remove.']);
+  if (/[A-Z]{4,}/.test(t.replace(/ASAP/g, ''))) r.push(['Capitals', 'Can read as shouting.']);
+  if (t.split(/\s+/).length > 80) r.push(['Length', 'Long. Put the ask in the first line.']);
+  return r;
+};
+function toolsView() {
+  const ord = ['adhd', 'autism', 'both'], first = S.profile === 'autism' ? ['autism', 'both', 'adhd'] : S.profile === 'both' ? ['both', 'adhd', 'autism'] : ord;
+  const lab = {adhd: 'For ADHD', autism: 'For autism', both: 'For everyone'};
+  return ['Tools', `<p class="lede">Eighteen small tools. The ones for your profile come first.</p>${first.map(g => `<p class="dh">${lab[g]}</p><div class="cap" style="margin-top:6px">${TOOLS.filter(t => t[3] === g).map(t => `<button data-a="tool" data-v="${t[0]}" style="min-height:96px">${esc(t[1])}${t[0] === 'focus' || t[0] === 'energy' ? '<span class="tagn">V2</span>' : ''}<small>${esc(t[2])}</small></button>`).join('')}</div>`).join('')}`];
+}
+const favGrid = () => `<p class="dh">Your tools</p><div class="cap" style="margin-top:6px">${FAV[S.profile].map(id => {const t = TOOLS.find(x => x[0] === id); return `<button data-a="tool" data-v="${id}" style="min-height:84px">${esc(t[1])}<small>${esc(t[2])}</small></button>`;}).join('')}</div><button class="big o" data-a="sub" data-v="tools" style="margin-top:10px">All 18 tools</button>`;
+const tk = () => `<span class="tick">${icon('i-check')}</span>`;
+function toolView(id) {
+  const x = TX[S.pk], p = per(), t = TOOLS.find(a => a[0] === id), T = t[1];
+  if (id === 'dump') {
+    if (!S.dumped) return [T, `<p class="lede">Everything on your mind, one per line. Speak it or type it.</p><textarea id="dumpt" class="draft" style="width:100%;min-height:210px;font:inherit">${esc(S.dumpText || x.dump)}</textarea><button class="big" data-a="dumpgo">Sort it for me</button>`];
+    const L = S.dumped, g = {Today: [], 'This week': [], Later: [], 'Not mine': []};
+    L.forEach(l => {if (/partner|flatmate|someone|kids? to/i.test(l)) g['Not mine'].push(l); else if (/today|now|urgent|back\b/i.test(l)) g.Today.push(l); else if (/week|friday|saturday|sunday|monday|tuesday|wednesday|thursday|\bby\b/i.test(l)) g['This week'].push(l); else g.Later.push(l);});
+    return [T, `${Object.keys(g).map(k => `<div class="c"><div class="kind">${k} · ${g[k].length}</div>${g[k].length ? g[k].map(l => `<div class="li" style="grid-template-columns:minmax(0,1fr)"><span>${esc(l)}</span></div>`).join('') : '<p>Nothing here.</p>'}</div>`).join('')}
+    <div class="btns"><button class="b" data-a="dumpadd">Add Today items to my list</button><button class="b o" data-a="dumpagain">Start again</button></div>`];
+  }
+  if (id === 'est') {
+    const H = [['Weekly food shop', 30, 55], ['Write a report section', 60, 95], ['Tidy the kitchen', 10, 25], ['Reply to emails', 15, 30]];
+    const r = H.reduce((a, h) => a + h[2] / h[1], 0) / H.length;
+    return [T, `<div class="c y"><h3>You usually take ${r.toFixed(1)} times your guess</h3><p>Based on your last ${H.length} timed tasks. That’s normal, and now it’s planned for.</p></div>
+    <div class="c">${H.map(h => `<div class="li" style="grid-template-columns:minmax(0,1fr) 54px 54px"><span>${h[0]}</span><b style="color:var(--muted)">${h[1]} min</b><b>${h[2]} min</b></div>`).join('')}<p class="src">Your guess, then how long it really took</p></div>
+    <label class="fld">How long do you think it’ll take? (minutes)<input id="estg" inputmode="numeric" value="${S.estG || 20}"></label><button class="big n" data-a="estgo">Plan it properly</button>
+    ${S.estR ? `<div class="c n"><h3>Plan for ${S.estR} minutes</h3><p>Your guess was ${S.estG}. Blocked out in your diary with a 5 minute buffer.</p></div>` : ''}`];
+  }
+  if (id === 'hyper') return [T, `<div class="c"><button class="sw" data-a="flag" data-v="hyperOn"><span><b>Hyperfocus guard</b><small>Checks in when you’ve been on one thing a long time</small></span><span class="tg ${S.hyperOn !== false ? 'on' : ''}"></span></button></div>
+    <p class="fld">Check in after</p><div class="chips">${['45 min', '90 min', '2 hours'].map(o => `<button data-a="set" data-v="hyperT:${o}" aria-pressed="${(S.hyperT || '90 min') === o}">${o}</button>`).join('')}</div>
+    <p class="dh">What the nudge looks like</p><div class="c n"><h3>You’ve been on the Q4 report for ${S.hyperT || '90 min'}</h3><p>${S.pk === 'alex' ? 'School pick-up' : 'Your GP appointment'} is in 20 minutes. Want to wrap up?</p><div class="btns"><button class="b y" data-a="toast" data-v="Saved where you were. Time to switch.">Wrap up</button><button class="b w" data-a="toast" data-v="OK, I’ll check again in 5 minutes">5 more minutes</button></div></div>`];
+  if (id === 'trans') {
+    const left = S.trStart ? Math.max(0, 300 - Math.floor((Date.now() - S.trStart) / 1000)) : 300;
+    return [T, `<div class="c"><div class="kind">Now</div><h3>Q4 report</h3><div class="kind" style="margin-top:12px">Next</div><h3>${S.pk === 'alex' ? 'Leave for school pick-up' : 'Leave for the GP'}</h3></div>
+    <div class="c y" style="text-align:center"><div style="font-size:44px;font-weight:800;letter-spacing:-.02em" id="tcd">${mmss(left)}</div><p>to switch over</p></div>
+    <div class="c"><div class="kind">In those five minutes</div>${['Save your work', 'Write one line on where you stopped', 'Stand up, get some water', 'Check you have what you need'].map((s, i) => `<button class="li ${S.done['tr' + i] ? 'done' : ''}" data-a="done" data-v="tr${i}" style="width:100%;text-align:left;grid-template-columns:30px minmax(0,1fr)">${tk()}<span>${s}</span></button>`).join('')}</div>
+    ${S.trStart ? '' : '<button class="big" data-a="trgo">Start the 5 minutes</button>'}`];
+  }
+  if (id === 'spots') {
+    const q = (S.spq || '').toLowerCase(), list = S.spots.filter(s => !q || (s[0] + s[1]).toLowerCase().includes(q));
+    return [T, `<label class="fld">Search<input id="spq" value="${esc(S.spq || '')}" placeholder="Passport, keys…"></label>
+    <div id="splist">${list.map(s => `<div class="c"><div class="row"><span style="width:52px;height:52px;border-radius:12px;background:var(--chip);display:grid;place-items:center;flex:none">${icon('i-cam', 'ic')}</span><div><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p><p class="src">Saved ${esc(s[2])}</p></div></div></div>`).join('') || '<p class="lede">Nothing found.</p>'}</div>
+    <button class="big" data-a="spotadd">Snap a new spot</button>`];
+  }
+  if (id === 'dopa') {
+    const flat = DOPA.flatMap(d => d[1]), pick = S.dopi != null ? flat[S.dopi % flat.length] : null;
+    return [T, `${pick ? `<div class="c y"><div class="kind">Try this</div><h3>${esc(pick)}</h3><p>You earned it.</p></div>` : '<p class="lede">Your own list of quick resets, for after a hard task or a slump.</p>'}
+    <button class="big" data-a="dopago">${pick ? 'Pick another' : 'Pick one for me'}</button>
+    ${DOPA.map(d => `<div class="c"><div class="kind">${d[0]}</div>${d[1].map(i => `<div class="li" style="grid-template-columns:minmax(0,1fr)"><span>${esc(i)}</span></div>`).join('')}</div>`).join('')}
+    <button class="big o" data-a="toast" data-v="Editing your menu (demo)">Edit my menu</button>`];
+  }
+  if (id === 'radar') {
+    const r = x.radar.filter(i => !S.rad[i[0]]);
+    return [T, `<div class="c n"><h3>${x.radar.length} things to keep an eye on</h3><p>Found in your inbox: subscriptions, free trials and renewals.</p></div>
+    ${r.map(i => `<div class="c"><h3>${esc(i[0])}</h3><p>${esc(i[1])} · ${esc(i[2])}</p><div class="btns"><button class="b" data-a="radar" data-v="${esc(i[0])}">Remind me</button><button class="b o" data-a="toast" data-v="How to cancel ${esc(i[0])}: steps opened (demo)">How to cancel</button></div></div>`).join('') || '<div class="cele"><b>All covered</b><p>Reminders set for everything.</p></div>'}`];
+  }
+  if (id === 'scripts') {
+    if (S.script != null) {const s = SCRIPTS[S.script]; return [s[0], `<p class="lede">Edit it to sound like you. Read it out, or keep it open during the call.</p><textarea id="scr" class="draft" style="width:100%;min-height:170px;font:inherit;font-size:16px">${esc(s[1].replace('{n}', S.name).replace('{reason}', 'a repeat prescription').replace('{date}', 'Saturday'))}</textarea><div class="btns"><button class="b" data-a="copy">Copy</button><button class="b o" data-a="scriptback">All scripts</button></div>`];}
+    return [T, `<p class="lede">Ready-made words for calls and awkward moments.</p>${SCRIPTS.map((s, i) => `<button class="c" data-a="script" data-v="${i}" style="display:block;width:100%;text-align:left"><h3>${s[0]}</h3><p>${esc(s[1].slice(0, 62))}…</p></button>`).join('')}`];
+  }
+  if (id === 'prep') {
+    const m = x.prep, n = p.next;
+    return [T, `<div class="c n"><h3>${esc(n.title)}, ${n.time}</h3><p>${esc(n.where)}</p></div>
+    <div class="c"><dl class="kv"><dt>Who</dt><dd>${esc(m.who)}</dd><dt>Format</dt><dd>${esc(m.fmt)}</dd><dt>How long</dt><dd>${esc(m.len)}</dd><dt>Bring</dt><dd>${esc(n.prep.join(', '))}</dd></dl></div>
+    <div class="c"><div class="kind">What happens</div><ol style="margin:6px 0 0;padding-left:20px">${m.steps.map(s => `<li style="padding:4px 0">${esc(s)}</li>`).join('')}</ol></div>
+    <div class="c y"><div class="kind">How to leave</div><p>${esc(m.leave)}</p></div>`];
+  }
+  if (id === 'places') return [T, `<p class="lede">Notes for the places you go. They appear in your leave-by card.</p>${x.places.map(pl => `<div class="c"><h3>${esc(pl[0])}</h3><p>${esc(pl[1])}</p></div>`).join('')}<button class="big o" data-a="toast" data-v="New place added (demo)">Add a place</button>`];
+  if (id === 'energy') {
+    const e = S.energy, load = S.pk === 'alex' ? [['Dentist', 2], ['School pick-up', 2], ['Evening routine', 1]] : [['Stand-up', 2], ['GP appointment', 3], ['Focus block', 2], ['Food shop', 3]];
+    const tot = load.reduce((a, l) => a + l[1], 0);
+    return [T, `<span class="tagn" style="margin-left:0">Version 2: learns your patterns</span><p class="fld">How much energy do you have right now?</p>
+    <div class="chips">${[1, 2, 3, 4, 5].map(v => `<button data-a="set" data-v="energy:${v}" aria-pressed="${e === v}" style="min-width:52px">${v}</button>`).join('')}</div><p class="src" style="margin-top:4px!important">1 is empty, 5 is full</p>
+    <div class="c"><div class="kind">Today’s load · ${tot} points</div>${load.map(l => `<div class="li" style="grid-template-columns:minmax(0,1fr) 90px"><span>${l[0]}</span><span class="bar" style="margin:0"><i style="width:${l[1] * 33}%"></i></span></div>`).join('')}</div>
+    ${e ? (e <= 2 ? `<div class="c n"><h3>Low battery day</h3><p>${S.pk === 'alex' ? 'Move the evening routine later and skip extras.' : 'Move the food shop to tomorrow and add 30 minutes of quiet after the GP.'}</p><div class="btns"><button class="b y" data-a="toast" data-v="Plan lightened: one item moved, quiet time added">Lighten my day</button></div></div>` : `<div class="c y"><h3>${e >= 4 ? 'Good energy today' : 'Steady'}</h3><p>Your plan fits. A short break after your busiest item will help it stay that way.</p></div>`) : ''}`];
+  }
+  if (id === 'card') {
+    if (S.cardShow) return ['', `<div style="background:var(--y);border-radius:24px;padding:28px 22px;margin-top:10px"><p style="font-size:28px;font-weight:800;line-height:1.15;letter-spacing:-.02em;margin:0">I need a few minutes of quiet. I’m OK.</p><p style="font-size:19px;margin:14px 0 0">Please don’t touch me or ask questions right now. I’ll talk when I’m ready.</p></div><button class="big n" data-a="cardhide">Done</button>`];
+    return [T, `<p class="lede">For moments when talking is too much. Show it to someone, or just follow your steps.</p>
+    <button class="big" data-a="cardshow">Show my card</button>
+    <div class="c"><div class="kind">My steps</div>${['Headphones on', 'Find a quiet spot or step outside', 'Breathe out longer than you breathe in', `Text ${S.pk === 'alex' ? 'Jo' : 'Mia'}: “Need some quiet, I’m OK”`].map((s, i) => `<button class="li ${S.done['cd' + i] ? 'done' : ''}" data-a="done" data-v="cd${i}" style="width:100%;text-align:left;grid-template-columns:30px minmax(0,1fr)">${tk()}<span>${esc(s)}</span></button>`).join('')}</div>
+    <p class="mini">Wording to be reviewed by Thrive’s clinicians before launch</p>`];
+  }
+  if (id === 'routine') return [T, `<div class="c" style="border:1.5px solid var(--navy)"><div class="kind">Heads-up</div><p style="color:var(--navy)">${esc(x.rnote)}</p></div>
+    <p class="dh">Morning routine</p><div class="c">${x.routine.map((r, i) => `<button class="li ${S.done['rt' + i] ? 'done' : ''}" data-a="done" data-v="rt${i}" style="width:100%;text-align:left">${tk()}<b>${r[0]}</b><span>${esc(r[1])}</span></button>`).join('')}</div>
+    <div class="btns"><button class="b o" data-a="toast" data-v="Evening routine (demo)">Evening routine</button><button class="b o" data-a="toast" data-v="New routine (demo)">New routine</button></div>`];
+  if (id === 'tone') {
+    const txt = S.toneText != null ? S.toneText : 'Hi, just wondering if you got my email from last week?? Need this ASAP sorry';
+    const res = S.toneRun ? toneCheck(txt) : null;
+    return [T, `<p class="lede">Paste or write a message. See how it might land before you send.</p><textarea id="tonet" class="draft" style="width:100%;min-height:120px;font:inherit">${esc(txt)}</textarea><button class="big n" data-a="tonego">Check my tone</button>
+    ${res ? (res.length ? `<div class="c"><div class="kind">${res.length} thing${res.length > 1 ? 's' : ''} to look at</div>${res.map(r => `<div class="li" style="grid-template-columns:110px minmax(0,1fr)"><b>${esc(r[0])}</b><span>${esc(r[1])}</span></div>`).join('')}</div><div class="c y"><div class="kind">Suggested</div><p>Hi, did you get a chance to look at my email from last week? I need it by Thursday if possible. Thanks!</p></div>` : '<div class="c y"><h3>Reads clearly and politely</h3><p>Good to send.</p></div>') : ''}`];
+  }
+  if (id === 'appt') return [T, `<div class="c n"><div class="kind" style="color:#C9CCD8">Next review</div><h3>${esc(p.care.appt)}</h3><p>${esc(p.care.when)}</p></div>
+    <div class="c"><div class="kind">Notes for my clinician</div>${S.notes.map(n => `<div class="li" style="grid-template-columns:minmax(0,1fr)"><span>${esc(n)}</span></div>`).join('')}</div>
+    <label class="fld">Add a note<input id="notein" placeholder="Something to mention…"></label><div class="btns"><button class="b" data-a="noteadd">Add</button><button class="b o" data-a="toast" data-v="Version 2: shared securely with your Thrive team">Share with my clinician</button></div>
+    <p class="mini">Stays on your phone in version 1</p>`];
+  if (id === 'work') {
+    const sel = ADJ.filter((_, i) => S.adj[i]);
+    return [T, `<p class="lede">Pick what would help. We’ll draft the request.</p><div class="c">${ADJ.map((a, i) => `<button class="li ${S.adj[i] ? 'done' : ''}" data-a="adj" data-v="${i}" style="width:100%;text-align:left;grid-template-columns:30px minmax(0,1fr)">${tk()}<span style="text-decoration:none;color:var(--navy)">${a}</span></button>`).join('')}</div>
+    <div class="c"><div class="kind">Your draft to your manager</div><div class="draft">${esc(`Hi ${S.pk === 'alex' ? 'Priya' : 'Dan'},\nI’d like to talk about some adjustments that would help me do my best work${sel.length ? ':\n' + sel.map(s => '• ' + s.toLowerCase()).join('\n') : '.'}\nCould we find 20 minutes this week?\n${S.name}`)}</div><div class="btns"><button class="b" data-a="toast" data-v="Draft opened in your mail app (demo)">Open in mail</button></div></div>
+    <div class="c"><div class="kind">Access to Work, step by step</div>${['Check you’re eligible: in paid work, or starting soon', 'Apply online on GOV.UK', 'Have a short assessment call', 'Get the recommended support', 'Your employer arranges it'].map((s, i) => `<button class="li ${S.done['aw' + i] ? 'done' : ''}" data-a="done" data-v="aw${i}" style="width:100%;text-align:left;grid-template-columns:30px minmax(0,1fr)">${tk()}<span>${s}</span></button>`).join('')}<p class="src">Your Thrive report can support the application</p></div>`];
+  }
+  if (id === 'med') {
+    const days = [['W', 3], ['T', 2], ['F', 3], ['S', 4], ['S', 4], ['M', 3]], q = ['Mood', 'Sleep', S.pk === 'alex' ? 'Focus' : 'Energy'];
+    return [T, `<p class="lede">Ten seconds a day. Just for you, unless you choose to share.</p>
+    ${q.map(k => `<p class="fld" style="margin-top:10px">${k}</p><div class="chips">${[1, 2, 3, 4, 5].map(v => `<button data-a="set" data-v="m${k}:${v}" aria-pressed="${S['m' + k] === v}" style="min-width:52px">${v}</button>`).join('')}</div>`).join('')}
+    <div class="c"><div class="kind">Mood, last 7 days</div><div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;height:110px;margin-top:10px">${days.concat([['Today', S.mMood || 0]]).slice(-7).map(d => `<div style="text-align:center"><div style="height:${d[1] * 18}px;background:${d[0] === 'Today' ? 'var(--y)' : 'var(--navy)'};border-radius:6px 6px 2px 2px"></div><small style="font-size:11px;color:var(--soft)">${d[0] === 'Today' ? 'Tue' : d[0]}</small></div>`).join('')}</div></div>
+    <div class="btns"><button class="b o" data-a="toast" data-v="Version 2: shared with your prescriber">Share with my prescriber</button></div>`];
+  }
+  if (id === 'focus') return [T, `<span class="tagn" style="margin-left:0">Version 2 preview</span><p class="lede" style="margin-top:8px">Work alongside other Thrive patients on video, cameras optional, hosted by a Thrive coach.</p>
+    ${[['Today 10:00', 'Focus hour', '12 joined'], ['Today 14:00', 'Admin power hour', '8 joined'], ['Wed 09:30', 'Quiet start, cameras off', '15 joined']].map(s => `<div class="c"><div class="kind">${s[0]}</div><h3>${s[1]}</h3><p>${s[2]}, hosted by a Thrive coach</p><div class="btns"><button class="b" data-a="toast" data-v="Version 2: live sessions with Thrive coaches">Join</button></div></div>`).join('')}`];
+  return [T, ''];
+}
+
 function render() {
   clearInterval(timer);
   scr.classList.toggle('calm', !!S.calm);
@@ -419,9 +596,11 @@ function render() {
   if (S.onb) {app.innerHTML = onb(); if (S.step === 7) setTimeout(() => {if (S.onb && S.step === 7) {S.onb = false; render(); toast(`Welcome, ${S.name}. Your day is ready.`);}}, 2200); return;}
   let title, body, back = false;
   if (S.sub === 'settings') {[title, body] = settings(); back = true;}
+  else if (S.sub === 'tools') {[title, body] = toolsView(); back = true;}
+  else if (S.sub && S.sub.startsWith('tool-')) {[title, body] = toolView(S.sub.slice(5)); back = true;}
   else if (S.sub) {[title, body] = subView(); back = true;}
   else {title = TABS.find(t => t[0] === S.tab)[1]; body = {today, inbox, add, diary, care}[S.tab]();}
-  app.innerHTML = `<div class="hd">${back ? `<button class="back" data-a="back">${icon('i-back', 'ic')}${esc(title)}</button>` : `<h2>${esc(title)}</h2>`}<button class="av" data-a="settings" aria-label="Settings">${esc(S.name.slice(0, 1))}${esc(per().initials.slice(1))}</button></div>
+  app.innerHTML = `<div class="hd">${back ? `<button class="back" data-a="back">${icon('i-back', 'ic')}${esc(title)}</button>` : `<h2>${esc(title)}</h2>`}<span style="display:flex;gap:8px;align-items:center"><button class="av" data-a="sub" data-v="tools" aria-label="Tools" style="background:var(--y);color:var(--navy)"><svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></button><button class="av" data-a="settings" aria-label="Settings">${esc(S.name.slice(0, 1))}${esc(per().initials.slice(1))}</button></span></div>
   <div class="bd fade" id="bd">${body}</div>
   <nav class="tabs" aria-label="App">${TABS.map(t => `<button class="${t[0] === 'add' ? 'add' : ''}" data-a="tab" data-v="${t[0]}" ${!S.sub && S.tab === t[0] ? 'aria-current="page"' : ''} aria-label="${t[1]}">${icon(t[2])}${t[0] === 'add' ? '' : t[1]}</button>`).join('')}</nav>`;
   if (S.sub && S.sub.startsWith('cap-') && !S.capDone) setTimeout(() => {S.capDone = true; render();}, 1500);
@@ -430,6 +609,7 @@ function render() {
     if (cd) cd.textContent = mmss(s);
     if (arc) arc.setAttribute('stroke-dashoffset', (169.6 * (1 - s / per().next.leave)).toFixed(1));
     if (cd2) cd2.textContent = Math.ceil(s / 60);
+    const tcd = document.getElementById('tcd'); if (tcd && S.trStart) {const l = Math.max(0, 300 - Math.floor((Date.now() - S.trStart) / 1000)); tcd.textContent = l ? mmss(l) : 'Time to switch';}
   }, 1000);
 }
 
@@ -453,7 +633,26 @@ function act(a, v) {
   if (a === 'alert') {S.alert = v; return go();}
   if (a === 'tab') {S.tab = v; S.sub = null; return go();}
   if (a === 'sub') {S.sub = v; return go();}
-  if (a === 'back') {S.sub = null; return go();}
+  if (a === 'back') {if (S.sub && S.sub.startsWith('tool-') && S.script != null && S.sub === 'tool-scripts') {S.script = null; return go();} S.sub = S.sub && S.sub.startsWith('tool-') ? (S.backTo || null) : null; S.backTo = null; S.cardShow = false; return go();}
+  if (a === 'tool') {S.backTo = S.sub && !S.sub.startsWith('tool-') ? S.sub : (S.backTo || null); if (S.sub === null) S.backTo = null; S.sub = 'tool-' + v; S.script = null; return go();}
+  if (a === 'dumpgo') {S.dumpText = document.getElementById('dumpt').value; S.dumped = S.dumpText.split('\n').map(l => l.trim()).filter(Boolean); return go();}
+  if (a === 'dumpagain') {S.dumped = null; return go();}
+  if (a === 'dumpadd') {const td = S.dumped.filter(l => /today|now|urgent|back\b/i.test(l) && !/partner|flatmate|someone/i.test(l)); S.extra.push(...td.map(l => l.replace(/\s*(today|now)$/i, ''))); toast(`${td.length} added to Today`); S.sub = null; S.tab = 'today'; return go();}
+  if (a === 'estgo') {const g = parseInt(document.getElementById('estg').value, 10) || 20; S.estG = g; S.estR = Math.round(g * 2 / 5) * 5 + 5; return go();}
+  if (a === 'flag') {S[v] = S[v] === false ? true : false; return go();}
+  if (a === 'set') {const [k, val] = v.split(':'); S[k] = isNaN(+val) ? val : +val; return go();}
+  if (a === 'trgo') {S.trStart = Date.now(); return go();}
+  if (a === 'spotadd') {S.spots.unshift(['Bike lock key', 'Coat pocket, blue jacket', 'just now']); toast('Photo saved with its place (demo)'); return go();}
+  if (a === 'dopago') {S.dopi = S.dopi == null ? 0 : S.dopi + 4; return go();}
+  if (a === 'radar') {S.rad[v] = true; toast(`Reminder set for ${v}`); return go();}
+  if (a === 'script') {S.script = +v; return go();}
+  if (a === 'scriptback') {S.script = null; return go();}
+  if (a === 'copy') {const t = document.getElementById('scr').value; try {navigator.clipboard.writeText(t).then(() => toast('Copied'), () => toast('Copied (demo)'));} catch (e) {toast('Copied (demo)');} return;}
+  if (a === 'cardshow') {S.cardShow = true; return go();}
+  if (a === 'cardhide') {S.cardShow = false; return go();}
+  if (a === 'tonego') {S.toneText = document.getElementById('tonet').value; S.toneRun = true; return go();}
+  if (a === 'noteadd') {const v2 = document.getElementById('notein').value.trim(); if (v2) {S.notes.push(v2); toast('Note added for your review');} return go();}
+  if (a === 'adj') {S.adj[v] = !S.adj[v]; return go();}
   if (a === 'settings') {S.sub = 'settings'; return go();}
   if (a === 'done') {S.done[v] = !S.done[v]; return go();}
   if (a === 'step') {S.steps[v] = !S.steps[v]; return go();}
@@ -485,6 +684,7 @@ function act(a, v) {
 }
 
 app.addEventListener('click', e => {const el = e.target.closest('[data-a]'); if (el && !el.disabled) act(el.dataset.a, el.dataset.v);});
+app.addEventListener('input', e => {if (e.target.id === 'spq') {S.spq = e.target.value; const pos = e.target.selectionStart; render(); const el = document.getElementById('spq'); if (el) {el.focus(); el.setSelectionRange(pos, pos);}}});
 app.addEventListener('keydown', e => {if (e.key === 'Enter' && e.target.id === 'code') act('verify');});
 document.querySelectorAll('#pp button').forEach(b => b.addEventListener('click', () => {S = fresh(b.dataset.p, S.onb); render();}));
 document.getElementById('rs-ob').addEventListener('click', () => {S = fresh(S.pk, true); render();});
