@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>thrive companion demo</title>
+<link rel="icon" href="../assets/thrive-icon.png"><link rel="apple-touch-icon" href="../assets/thrive-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -155,7 +156,7 @@ input{font:inherit}
 </svg>
 
 <aside class="panel">
-  <div class="logo"><i></i>thrive <span>companion</span></div>
+  <div class="logo"><img src="../assets/thrive-logo-on-dark.png" alt="thrive" style="height:30px;width:auto;display:block"><span>companion</span></div>
   <h1>Clickable demo</h1>
   <p>Tap through it like the real app. Everything is simulated: no accounts, no real data, nothing saved.</p>
   <h2>Patient profile</h2>
@@ -247,7 +248,7 @@ function onb() {
   const s = S.step;
   if (s === 0) return `<div class="ob fade" style="background:var(--navy);color:#fff">
     <div class="sp"></div>
-    <div class="logo" style="display:flex;align-items:center;gap:9px;font-weight:800;font-size:26px"><i style="width:15px;height:15px;border-radius:50%;background:var(--y)"></i>thrive <span style="font-weight:500;color:#C9CCD8">companion</span></div>
+    <div style="display:flex;align-items:flex-end;gap:10px;font-size:24px"><img src="../assets/thrive-logo-on-dark.png" alt="thrive" style="height:44px;width:auto;display:block"><span style="font-weight:500;color:#C9CCD8;padding-bottom:2px">companion</span></div>
     <h2 style="font-size:42px;margin-top:22px">Never miss what matters</h2>
     <p class="lede" style="color:#DADCE6">Your emails and messages, turned into a calm plan, with a nudge at the right moment. Built for ADHD and autistic brains.</p>
     <div class="sp"></div>
@@ -289,7 +290,7 @@ function onb() {
     <div class="sp"></div><button class="big" data-a="next">Continue</button>`;
   if (s === 7) h = `<div class="sp"></div><div class="spin"></div><h2 style="text-align:center">Setting up your day</h2>
     <p class="lede" style="text-align:center">Reading the last 7 days from ${esc(S.mail || 'your forwarded mail')} and your calendar…</p><div class="sp"></div>`;
-  return `<div class="ob fade">${obBack()}${prog()}${h}</div>`;
+  return `<div class="ob fade"><div style="display:flex;justify-content:space-between;align-items:center;min-height:44px">${obBack() || '<span></span>'}<img src="../assets/thrive-logo-on-light.png" alt="thrive" style="height:22px;width:auto"></div>${prog()}${h}</div>`;
 }
 
 /* ---------- main app ---------- */
