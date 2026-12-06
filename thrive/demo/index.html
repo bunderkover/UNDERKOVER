@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>thrive companion demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#2E3348;--y:#FFD000;--cream:#FCFAF0;--muted:#5C6175;--soft:#8A8FA2;--line:#ECE6D3;--chip:#F1ECDB;--ok:#1F7A4D}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--navy);font:15px/1.45 Manrope,system-ui,sans-serif;color:var(--navy);display:flex;align-items:center;justify-content:center;gap:56px;padding:24px}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+input{font:inherit}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.panel{color:#fff;max-width:330px}
+.panel .logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:22px}
+.panel .logo i,.wm i{width:13px;height:13px;border-radius:50%;background:var(--y);display:inline-block}
+.panel .logo span{font-weight:500;color:#C9CCD8}
+.panel h1{font-size:34px;line-height:1.08;letter-spacing:-.02em;margin:18px 0 10px}
+.panel p{color:#C9CCD8;margin:0 0 16px}
+.panel h2{font-size:14px;color:#C9CCD8;font-weight:700;margin:22px 0 8px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{border:1.5px solid rgba(255,255,255,.3);border-radius:999px;padding:10px 16px;color:#fff;font-weight:700;min-height:44px}
+.seg button[aria-pressed=true]{background:var(--y);border-color:var(--y);color:var(--navy)}
+.panel a{color:var(--y);font-weight:700}
+.panel small{display:block;color:#9EA2B4;margin-top:18px;font-size:13px}
+.phone{width:390px;height:844px;max-height:calc(100vh - 48px);background:#0E1018;border-radius:54px;padding:12px;box-shadow:0 0 0 2px #454B66,0 40px 80px rgba(0,0,0,.4);flex:none}
+.scr{position:relative;height:100%;border-radius:43px;overflow:hidden;background:var(--cream);display:flex;flex-direction:column}
+.isl{position:absolute;top:10px;left:50%;translate:-50% 0;width:110px;height:30px;border-radius:20px;background:#0E1018;z-index:9}
+.sb{display:flex;justify-content:space-between;align-items:center;padding:15px 28px 4px;font-weight:700;font-size:14px;flex:none}
+.sb svg{height:12px}
+@media(max-width:900px){.panel{display:none}}
+@media(max-width:500px){body{padding:0;display:block;height:100%}.phone{width:100%;height:100%;max-height:none;border-radius:0;padding:0;box-shadow:none}.scr{border-radius:0;padding-top:env(safe-area-inset-top)}.isl,.sb{display:none}}
+#app{flex:1;display:flex;flex-direction:column;min-height:0}
+.hd{display:flex;align-items:center;justify-content:space-between;padding:8px 18px 6px;flex:none}
+.hd h2{margin:0;font-size:26px;font-weight:800;letter-spacing:-.02em}
+.hd .back{display:flex;align-items:center;gap:4px;font-weight:700;min-height:44px;padding-right:10px}
+.av{width:38px;height:38px;border-radius:50%;background:var(--navy);color:var(--y);font-weight:800;font-size:13px;display:grid;place-items:center}
+.bd{flex:1;overflow-y:auto;padding:4px 16px 18px;scrollbar-width:none}
+.bd::-webkit-scrollbar{display:none}
+.fade{animation:fd .22s ease}
+@keyframes fd{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+.c{background:#fff;border-radius:18px;padding:14px 15px;margin-top:10px;box-shadow:0 1px 0 var(--line)}
+.c.y{background:var(--y)}.c.n{background:var(--navy);color:#fff}
+.c h3{margin:0;font-size:16px;font-weight:800;letter-spacing:-.01em}
+.c p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.c.y p{color:#3A3F55}.c.n p{color:#C9CCD8}
+.src{font-size:12.5px!important;color:var(--soft)!important;margin-top:8px!important}
+.lede{color:var(--muted);margin:2px 0 4px}
+.btns{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+.b{font-size:13.5px;font-weight:700;border-radius:999px;padding:9px 14px;background:var(--navy);color:#fff;min-height:40px}
+.b.o{background:var(--chip);color:var(--navy)}
+.b.y{background:var(--y);color:var(--navy)}
+.b.w{background:#fff;color:var(--navy)}
+.big{display:block;width:100%;text-align:center;font-size:16px;font-weight:800;border-radius:999px;padding:15px;background:var(--y);color:var(--navy);margin-top:14px;min-height:52px}
+.big.n{background:var(--navy);color:#fff}.big.o{background:transparent;border:1.5px solid var(--navy)}
+.big:disabled{opacity:.4;cursor:default}
+.row{display:flex;gap:12px;align-items:center}
+.ring{width:66px;height:66px;flex:none}
+.li{display:grid;grid-template-columns:30px 52px minmax(0,1fr);gap:8px;align-items:center;padding:9px 0;border-top:1px solid #F0EADA;font-size:14px}
+.li:first-child{border-top:0}
+.li b{font-weight:800;font-size:13px}
+.li.done span{text-decoration:line-through;color:var(--soft)}
+.tick{width:26px;height:26px;border-radius:50%;border:2px solid var(--navy);display:grid;place-items:center}
+.done .tick{background:var(--navy)}
+.tick svg{width:14px;height:14px;stroke:var(--y);fill:none;stroke-width:3;opacity:0}
+.done .tick svg{opacity:1}
+.chips{display:flex;gap:7px;overflow-x:auto;padding:4px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;font-size:13px;font-weight:700;border-radius:999px;padding:8px 13px;background:var(--chip);min-height:38px}
+.chips button[aria-pressed=true]{background:var(--navy);color:#fff}
+.tagn{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px;background:var(--y);color:var(--navy);margin-left:6px;vertical-align:2px}
+.kind{font-size:12px;font-weight:800;color:var(--soft);margin-bottom:3px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;font-size:11.5px;font-weight:700;color:var(--soft);margin-top:6px}
+.week button{padding:7px 0;border-radius:12px;color:inherit}
+.week b{display:block;font-size:16px;color:var(--navy)}
+.week button[aria-pressed=true]{background:var(--navy);color:#C9CCD8}.week button[aria-pressed=true] b{color:var(--y)}
+.week .dot{display:block;width:5px;height:5px;border-radius:50%;background:var(--y);margin:3px auto 0}
+.dh{font-size:13px;font-weight:800;color:var(--soft);margin:16px 0 0}
+.cap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.cap button{background:#fff;border-radius:18px;padding:16px 14px;font-weight:800;font-size:15px;text-align:left;box-shadow:0 1px 0 var(--line);min-height:118px}
+.cap small{display:block;font-weight:500;color:var(--muted);font-size:12.5px;margin-top:3px}
+.ic{width:28px;height:28px;stroke:var(--navy);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block;margin-bottom:10px}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#fff;border-top:1px solid var(--line);padding:6px 6px calc(18px + env(safe-area-inset-bottom));flex:none}
+.tabs button{display:grid;justify-items:center;gap:2px;font-size:11px;font-weight:700;color:var(--soft);padding:6px 0;min-height:48px}
+.tabs svg{width:25px;height:25px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tabs button[aria-current=page]{color:var(--navy)}
+.tabs .add svg{width:50px;height:50px;margin-top:-22px;background:var(--y);border-radius:50%;padding:12px;stroke:var(--navy);box-shadow:0 6px 14px rgba(46,51,72,.28)}
+.ob{flex:1;overflow-y:auto;padding:10px 24px 28px;display:flex;flex-direction:column}
+.ob h2{font-size:30px;line-height:1.08;letter-spacing:-.02em;margin:10px 0 8px;font-weight:800}
+.ob .lede{font-size:15.5px}
+.prog{display:flex;gap:5px;margin:4px 0 8px}
+.prog i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.prog i.on{background:var(--navy)}
+.sp{flex:1}
+.auth{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;border-radius:14px;padding:14px;font-weight:800;font-size:16px;margin-top:10px;min-height:52px}
+.auth.ap{background:#000;color:#fff}.auth.gg{background:#fff;border:1.5px solid #DADCE0}.auth.em{color:var(--muted);font-weight:700}
+.auth svg{width:20px;height:20px}
+.fld{display:block;margin-top:14px;font-weight:700;font-size:14px}
+.fld input{display:block;width:100%;margin-top:6px;border:1.5px solid #CFC8B1;border-radius:14px;padding:14px;font-size:17px;background:#fff;color:var(--navy);text-transform:none}
+.err{color:#B3261E;font-weight:700;font-size:13.5px;margin-top:8px}
+.okm{color:var(--ok);font-weight:800;font-size:14px;margin-top:8px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:#fff;border:2px solid transparent;border-radius:18px;padding:15px;margin-top:10px;box-shadow:0 1px 0 var(--line);min-height:64px}
+.opt b{display:block;font-size:16px}.opt small{color:var(--muted);font-size:13px}
+.opt[aria-pressed=true]{border-color:var(--navy)}
+.radio{width:22px;height:22px;border-radius:50%;border:2px solid var(--navy);flex:none;display:grid;place-items:center}
+.opt[aria-pressed=true] .radio::after{content:"";width:11px;height:11px;border-radius:50%;background:var(--navy)}
+.pv{list-style:none;padding:0;margin:8px 0 0}
+.pv li{display:flex;gap:10px;padding:9px 0;border-top:1px solid #F0EADA;font-size:14.5px}
+.pv li:first-child{border-top:0}
+.pv svg{width:20px;height:20px;flex:none;stroke:var(--ok);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;margin-top:1px}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-top:1px solid #F0EADA;width:100%;text-align:left;min-height:52px}
+.sw:first-child{border-top:0}
+.sw small{display:block;color:var(--muted);font-size:12.5px;font-weight:500}
+.tg{width:46px;height:28px;border-radius:14px;background:#D5CFBC;position:relative;flex:none;transition:background .2s}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}
+.tg.on{background:var(--navy)}.tg.on::after{transform:translateX(18px)}
+.steps{list-style:none;padding:0;margin:6px 0 0}
+.bar{height:8px;border-radius:4px;background:var(--line);margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--navy);transition:width .3s}
+.quote{background:#F6F2E6;border-radius:14px;padding:12px;font-size:14px;margin-top:8px;color:#3A3F55}
+.draft{background:#fff;border:1.5px solid #CFC8B1;border-radius:14px;padding:13px;font-size:14.5px;margin-top:8px;white-space:pre-line}
+.kv{display:grid;grid-template-columns:96px minmax(0,1fr);gap:6px 10px;margin-top:8px;font-size:14px}
+.kv dt{font-weight:800}.kv dd{margin:0;color:#3A3F55}
+.toast{position:absolute;left:16px;right:16px;bottom:96px;background:var(--navy);color:#fff;border-radius:16px;padding:13px 16px;font-weight:700;font-size:14px;box-shadow:0 10px 24px rgba(0,0,0,.25);z-index:20;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}
+.toast.on{opacity:1;transform:none}
+.spin{width:54px;height:54px;border-radius:50%;border:5px solid var(--line);border-top-color:var(--navy);animation:sp 1s linear infinite;margin:24px auto 12px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.cele{text-align:center;padding:18px}
+.cele b{display:block;font-size:20px}
+.calm .c.y{background:#fff;border:1.5px solid var(--navy)}
+.calm .tabs .add svg{box-shadow:none}
+.calm *{animation:none!important;transition:none!important}
+.mini{font-size:12.5px;color:var(--soft);text-align:center;margin-top:14px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-today" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 3h6l1-3h5"/></symbol>
+  <symbol id="i-add" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-diary" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-care" viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v7h14v-7"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+</svg>
+
+<aside class="panel">
+  <div class="logo"><i></i>thrive <span>companion</span></div>
+  <h1>Clickable demo</h1>
+  <p>Tap through it like the real app. Everything is simulated: no accounts, no real data, nothing saved.</p>
+  <h2>Patient profile</h2>
+  <div class="seg" id="pp"><button data-p="alex" aria-pressed="true">Alex, ADHD</button><button data-p="sam" aria-pressed="false">Sam, autism</button></div>
+  <h2>Start point</h2>
+  <div class="seg"><button id="rs-ob" aria-pressed="false">Onboarding</button><button id="rs-app" aria-pressed="false">Skip to the app</button></div>
+  <p style="margin-top:22px"><a href="../">Back to the concept</a></p>
+  <small>Concept by Bruce Salamon for Thrive Mental Health. Branding and clinic details from thrivementalhealth.uk, used with permission. Alex and Sam are made-up patients.</small>
+</aside>
+
+<div class="phone"><div class="scr" id="scr">
+  <div class="isl"></div>
+  <div class="sb"><span>8:35</span><svg viewBox="0 0 46 12" aria-hidden="true"><g fill="#2E3348"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="6" width="3" height="6" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/><rect x="26" y="3" width="14" height="6" rx="1.5"/></g><rect x="24" y="1" width="19" height="10" rx="3" fill="none" stroke="#2E3348"/></svg></div>
+  <div id="app"></div>
+  <div class="toast" id="toast" role="status"></div>
+</div></div>
+
+<script>
+{
+const P = {
+  alex: {
+    name: 'Alex', initials: 'AK', profile: 'adhd', calm: false,
+    next: {title: 'Dentist', time: '9:00', where: 'Bright Smile Dental, Lincoln Road', leave: 25 * 60, travel: '18 min drive plus a 5 minute buffer', prep: ['Medical history form', 'Bank card', 'Glasses']},
+    free: {until: '2:15', len: '3 h 10 min', before: 'school pick-up', idea: 'Compare car insurance quotes', mins: '15 min'},
+    today: [['Fri', 'Reply to Priya about the Q4 report'], ['Wed', 'Consent form and £5 for the school trip'], ['18:00', 'Evening dose']],
+    inbox: [
+      {id: 'i1', kind: 'date', tag: 'Dates', t: 'School trip, Fri 11 Dec', p: '£5 and a packed lunch. Consent form due Wednesday.', src: 'St Mary’s newsletter, forwarded', add: ['Fri 11', 'All day', 'School trip: £5, packed lunch']},
+      {id: 'i2', kind: 'reply', tag: 'Needs reply', t: 'Priya needs a reply', p: 'She is asking for the Q4 report by Friday.', src: 'Email from Priya, your manager',
+        msg: 'Hi Alex, could you get the Q4 report over by Friday? Would be great to have it before the board pack goes out. Thanks!',
+        want: 'The Q4 report, by Friday.', need: 'Yes, a short reply to confirm', by: 'Today or tomorrow',
+        drafts: {Neutral: 'Hi Priya,\nYes, I’ll have the Q4 report to you by Friday.\nAlex', Warmer: 'Hi Priya,\nThanks for the heads-up. Happy to, I’ll get the Q4 report over to you by Friday so it’s ready for the board pack.\nBest,\nAlex', Firmer: 'Hi Priya,\nConfirmed: the Q4 report will be with you by end of Friday.\nAlex', Shorter: 'Will do, by Friday. Alex'}},
+      {id: 'i3', kind: 'money', tag: 'Money', t: 'Car insurance renews 20 Dec', p: 'Auto-renews at £412. Compare before then to avoid paying more.', src: 'Email from your insurer', remind: 'Mon 14 Dec'},
+      {id: 'i4', kind: 'change', tag: 'Changes', t: 'Swimming moved to Thu 5pm', p: 'Was 4pm. Your diary still says 4pm.', src: 'WhatsApp, shared from the club group', fix: ['Thu 10', '16:00', '17:00']},
+      {id: 'i5', kind: 'money', tag: 'Money', t: 'Return window closes Friday', p: 'Trainers, £64. Return by Fri 11 Dec for a full refund.', src: 'Email from an online shop', remind: 'Thu 10 Dec'}
+    ],
+    diary: [['Tue 8', '09:00', 'Dentist', 'Prep: medical history form'], ['Tue 8', '14:15', 'Leave for school pick-up', ''], ['Tue 8', '18:00', 'Evening dose', ''], ['Wed 9', '09:00', 'School trip form and £5 due', ''], ['Thu 10', '16:00', 'Swimming, Riverside pool', ''], ['Fri 11', 'All day', 'Q4 report due', ''], ['Tue 15', '10:30', 'Thrive feedback session', 'Thistlemoor Medical Centre']],
+    job: {t: 'Tax return', steps: [['Find last year’s login', 5], ['Download your P60', 10], ['Gather expense receipts', 20], ['Fill in the income section', 30], ['Check and submit', 15]]},
+    care: {appt: 'Feedback session', when: 'Tue 15 Dec, 10:30', where: 'Thistlemoor Medical Centre, Peterborough', meds: true},
+    photo: ['Nativity play, Thu 17 Dec', '2pm in the school hall. Costume: shepherd. Bring a tea towel.', ['Thu 17', '14:00', 'Nativity play (costume: shepherd)']],
+    voice: ['Book the car MOT', 'Birthday present for Mum', 'Call the bank about the card'],
+    shared: ['Birthday party, Sat 12 Dec, 3pm', 'Leo’s party at the trampoline park. Grip socks needed.', ['Sat 12', '15:00', 'Leo’s birthday party (grip socks)']]
+  },
+  sam: {
+    name: 'Sam', initials: 'SR', profile: 'autism', calm: true,
+    next: {title: 'GP appointment', time: '11:15', where: 'Riverside Surgery', leave: 40 * 60, travel: 'Number 5 bus, 25 min, plus a 10 minute buffer', prep: ['Repeat prescription slip', 'Your questions list', 'Headphones for the waiting room']},
+    free: {until: '10:35', len: '1 h 20 min', before: 'leaving for the GP', idea: 'Reply to Dan about the chat', mins: '5 min'},
+    today: [['09:00', 'Stand-up, video call'], ['11:15', 'GP appointment'], ['14:00', 'Focus block: data report'], ['18:30', 'Food shop']],
+    inbox: [
+      {id: 's1', kind: 'reply', tag: 'Needs reply', t: 'Dan wants a “quick chat”', p: 'Your manager would like to talk today. Nothing in the message says anything is wrong.', src: 'Email from Dan, your manager',
+        msg: 'Hey Sam, can we have a quick chat later? D',
+        want: 'A short conversation today. “Quick chat” usually means 10 to 15 minutes. No topic is given, and nothing in the message says anything is wrong.', need: 'Yes, suggest a time', by: 'Today, before 2pm',
+        drafts: {Neutral: 'Hi Dan,\nYes, I’m free at 15:30 today. Could you let me know what it’s about so I can prepare?\nSam', Warmer: 'Hi Dan,\nOf course, happy to. I’m free at 15:30 today if that works. If you can share the topic beforehand, that would help me prepare.\nThanks,\nSam', Firmer: 'Hi Dan,\n15:30 today works for me. Please send the topic in advance.\nSam', Shorter: '15:30 today works. What’s it about? Sam'}},
+      {id: 's2', kind: 'reply', tag: 'Needs reply', t: 'Mia: “we should catch up sometime!”', p: 'Friendly, not a fixed plan. No reply is needed today.', src: 'WhatsApp, shared',
+        msg: 'Sooo good to see you on Saturday!! We should catch up sometime x',
+        want: 'Nothing specific. This is a friendly message, not a fixed plan.', need: 'Optional. If you would like to meet, suggest a day', by: 'No deadline',
+        drafts: {Neutral: 'It was good to see you too. Would Saturday 19 Dec work for coffee?', Warmer: 'It was really good to see you too! I’d love to catch up. How about coffee on Saturday 19 Dec?', Firmer: 'Yes, let’s. Saturday 19 Dec, 11am, coffee?', Shorter: 'Yes! Coffee on Sat 19?'}},
+      {id: 's3', kind: 'change', tag: 'Changes', t: 'Gym class on Thursday cancelled', p: 'The 18:00 class on Thu 10 Dec will not run. Your diary still shows it.', src: 'Email from your gym', fix: ['Thu 10', '18:00', 'cancel']},
+      {id: 's4', kind: 'money', tag: 'Money', t: 'Council tax: £142 due 15 Dec', p: 'December instalment. Pay before the 15th to avoid a reminder letter.', src: 'Letter, photographed', remind: 'Fri 11 Dec'},
+      {id: 's5', kind: 'date', tag: 'Dates', t: 'Dentist check-up, Mon 21 Dec, 9:40', p: 'Routine check-up. Reply C to cancel.', src: 'Text from Bright Smile Dental, shared', add: ['Mon 21', '09:40', 'Dentist check-up']}
+    ],
+    diary: [['Tue 8', '09:00', 'Stand-up, video call', ''], ['Tue 8', '11:15', 'GP appointment', 'Leave by 10:35. Bus 5'], ['Tue 8', '14:00', 'Focus block: data report', ''], ['Tue 8', '18:30', 'Food shop', 'List in Notes'], ['Thu 10', '18:00', 'Gym class', ''], ['Thu 17', '14:00', 'Thrive post-diagnosis review', 'Online video call']],
+    job: {t: 'Renew passport', steps: [['Find your current passport', 5], ['Take a digital photo', 15], ['Fill in the online form', 20], ['Pay the fee online', 5], ['Post the old passport', 10]]},
+    care: {appt: 'Post-diagnosis review', when: 'Thu 17 Dec, 14:00', where: 'Online video call with your Thrive clinician', meds: false},
+    photo: ['Blood test, Mon 4 Jan, 08:30', 'Hospital letter. Do not eat after midnight the night before. Bring this letter.', ['Mon 4 Jan', '08:30', 'Blood test (fast from midnight)']],
+    voice: ['Order repeat prescription', 'Email landlord about the boiler', 'Buy a bus pass'],
+    shared: ['Book club, Wed 16 Dec, 7pm', 'At Mia’s flat. Bring the book and a snack.', ['Wed 16', '19:00', 'Book club at Mia’s']]
+  }
+};
+
+const app = document.getElementById('app'), scr = document.getElementById('scr'), toastEl = document.getElementById('toast');
+let S, timer, tt;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
+const icon = (id, cls) => `<svg class="${cls || ''}"><use href="#${id}"/></svg>`;
+const fresh = (pk, onb) => {
+  const p = P[pk];
+  return {pk, onb, step: 0, tab: 'today', sub: null, profile: p.profile, name: p.name, code: '', codeOk: false, codeErr: false, consent: false, mail: null,
+    senders: {school: true, gp: true, work: false}, cal: true, alert: 'Vibration', calm: p.calm, done: {}, steps: {}, handled: {}, filter: 'All',
+    diary: p.diary.map(d => ({day: d[0], time: d[1], text: d[2], note: d[3], isNew: false, gone: false})), day: 'Tue 8', tone: 'Neutral', start: Date.now()};
+};
+const toast = m => {toastEl.textContent = m; toastEl.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove('on'), 2200);};
+const per = () => P[S.pk];
+
+/* ---------- onboarding ---------- */
+const OB = 8;
+const prog = () => `<div class="prog">${Array.from({length: OB - 1}, (_, i) => `<i class="${i < S.step ? 'on' : ''}"></i>`).join('')}</div>`;
+const obBack = () => S.step > 0 ? `<button class="back" data-a="obback" style="display:flex;align-items:center;gap:4px;font-weight:700;min-height:44px">${icon('i-back', 'ic')}Back</button>` : '';
+function onb() {
+  const p = per();
+  const s = S.step;
+  if (s === 0) return `<div class="ob fade" style="background:var(--navy);color:#fff">
+    <div class="sp"></div>
+    <div class="logo" style="display:flex;align-items:center;gap:9px;font-weight:800;font-size:26px"><i style="width:15px;height:15px;border-radius:50%;background:var(--y)"></i>thrive <span style="font-weight:500;color:#C9CCD8">companion</span></div>
+    <h2 style="font-size:42px;margin-top:22px">Never miss what matters</h2>
+    <p class="lede" style="color:#DADCE6">Your emails and messages, turned into a calm plan, with a nudge at the right moment. Built for ADHD and autistic brains.</p>
+    <div class="sp"></div>
+    <button class="big" data-a="next">Get started</button>
+    <p class="mini" style="color:#9EA2B4">From Thrive Mental Health</p></div>`;
+  let h = '';
+  if (s === 1) h = `<h2>Create your account</h2><p class="lede">One tap. We never post anything or see your password.</p>
+    <button class="auth ap" data-a="auth" data-v="Apple"><svg viewBox="0 0 24 24" fill="#fff"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.6-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9s-1.9-.9-3.2-.8c-1.6 0-3.2 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-4zM14 5.6c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>Continue with Apple</button>
+    <button class="auth gg" data-a="auth" data-v="Google"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.5 12.2c0-.8-.1-1.5-.2-2.2H12v4.2h5.9c-.3 1.4-1 2.5-2.2 3.3v2.7h3.6c2.1-1.9 3.2-4.7 3.2-8z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.7c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.8C3.9 20.6 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.8 14.2c-.2-.7-.4-1.4-.4-2.2s.1-1.5.4-2.2V7H2.1C1.4 8.5 1 10.2 1 12s.4 3.5 1.1 5l3.7-2.8z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2C17.5 2.1 15 1 12 1 7.7 1 3.9 3.4 2.1 7l3.7 2.8c.9-2.6 3.3-4.4 6.2-4.4z"/></svg>Continue with Google</button>
+    <button class="auth em" data-a="auth" data-v="email">Use email instead</button>
+    <div class="sp"></div><p class="mini">Demo: no account is created.</p>`;
+  if (s === 2) h = `<h2>Your Thrive access code</h2><p class="lede">Thrive emailed you a code with your assessment booking. It unlocks 12 months free.</p>
+    <label class="fld">Access code<input id="code" autocomplete="off" placeholder="THRIVE-XXXX" value="${esc(S.code)}"></label>
+    ${S.codeErr ? '<p class="err">That code doesn’t look right. Codes start with THRIVE-.</p>' : ''}${S.codeOk ? '<p class="okm">Code accepted: free until December 2027</p>' : ''}
+    <button class="b o" data-a="sample" style="margin-top:12px">Use the sample code</button>
+    <div class="sp"></div>
+    ${S.codeOk ? '<button class="big" data-a="next">Continue</button>' : '<button class="big n" data-a="verify">Check code</button>'}
+    <button class="big o" data-a="nocode">I don’t have a code</button>`;
+  if (s === 3) h = `<h2>About you</h2><p class="lede">This shapes your nudges, wording and layout. You can change it any time.</p>
+    <label class="fld">First name<input id="nm" value="${esc(S.name)}"></label>
+    <p class="fld" style="margin-bottom:0">Which fits you?</p>
+    ${[['adhd', 'ADHD', 'Time-blindness nudges, countdowns, big jobs broken down'], ['autism', 'Autism', 'A predictable day, early change alerts, plain-English decoding'], ['both', 'Both', 'All of the above, and you can switch any of it off']].map(o => `<button class="opt" data-a="prof" data-v="${o[0]}" aria-pressed="${S.profile === o[0]}"><span class="radio"></span><span><b>${o[1]}</b><small>${o[2]}</small></span></button>`).join('')}
+    <div class="sp"></div><button class="big" data-a="next">Continue</button>`;
+  if (s === 4) h = `<h2>Your privacy, in plain words</h2><p class="lede">You stay in control of what the app sees.</p>
+    <div class="c"><ul class="pv">${['It only reads the senders you choose', 'Nothing is sent, added or changed without your tap', 'Your data is never sold and never used to train AI', 'Kept separate from your Thrive clinical records', 'Stored in the UK. Delete everything any time'].map(t => `<li>${icon('i-check')}${t}</li>`).join('')}</ul></div>
+    <button class="sw" data-a="consent" style="margin-top:8px"><span><b>I agree</b><small>Health data is handled under UK GDPR, with your explicit consent</small></span><span class="tg ${S.consent ? 'on' : ''}"></span></button>
+    <div class="sp"></div><button class="big" data-a="next" ${S.consent ? '' : 'disabled'}>Continue</button>`;
+  if (s === 5) h = `<h2>Connect your mail</h2><p class="lede">Pick your mail, then choose who it should watch.</p>
+    <button class="opt" data-a="mail" data-v="Gmail" aria-pressed="${S.mail === 'Gmail'}"><span class="radio"></span><span><b>Gmail</b><small>Connect with your Google account</small></span></button>
+    <button class="opt" data-a="mail" data-v="Apple Mail" aria-pressed="${S.mail === 'Apple Mail'}"><span class="radio"></span><span><b>Apple Mail (iCloud)</b><small>Connect with your Apple account</small></span></button>
+    ${S.mail ? `<div class="c"><h3>${S.mail} connected</h3><p>Watch these senders:</p>
+      ${[['school', 'St Mary’s Primary School'], ['gp', 'Riverside Surgery'], ['work', 'Work email']].map(o => `<button class="sw" data-a="sender" data-v="${o[0]}"><span>${o[1]}</span><span class="tg ${S.senders[o[0]] ? 'on' : ''}"></span></button>`).join('')}</div>` : ''}
+    <p class="mini">Or forward anything to ${esc(S.name.toLowerCase())}@forward.thrive</p>
+    <div class="sp"></div><button class="big" data-a="next">${S.mail ? 'Continue' : 'Skip for now'}</button>`;
+  if (s === 6) h = `<h2>Calendar and nudges</h2><p class="lede">Items go into the calendar already on your phone.</p>
+    <div class="c"><button class="sw" data-a="cal"><span><b>Use my phone’s calendar</b><small>Works with Google, Outlook and Apple calendars</small></span><span class="tg ${S.cal ? 'on' : ''}"></span></button></div>
+    <p class="fld">How should nudges feel?</p>
+    ${['Sound', 'Vibration', 'Silent banner'].map(o => `<button class="opt" data-a="alert" data-v="${o}" aria-pressed="${S.alert === o}" style="min-height:54px"><span class="radio"></span><b>${o}</b></button>`).join('')}
+    <div class="sp"></div><button class="big" data-a="next">Continue</button>`;
+  if (s === 7) h = `<div class="sp"></div><div class="spin"></div><h2 style="text-align:center">Setting up your day</h2>
+    <p class="lede" style="text-align:center">Reading the last 7 days from ${esc(S.mail || 'your forwarded mail')} and your calendar…</p><div class="sp"></div>`;
+  return `<div class="ob fade">${obBack()}${prog()}${h}</div>`;
+}
+
+/* ---------- main app ---------- */
+const TABS = [['today', 'Today', 'i-today'], ['inbox', 'Inbox', 'i-inbox'], ['add', 'Add', 'i-add'], ['diary', 'Diary', 'i-diary'], ['care', 'Care', 'i-care']];
+const leftSecs = () => Math.max(0, per().next.leave - Math.floor((Date.now() - S.start) / 1000));
+const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const ring = () => {const p = per(), f = leftSecs() / p.next.leave; return `<svg class="ring" viewBox="0 0 66 66"><circle cx="33" cy="33" r="27" fill="none" stroke="rgba(46,51,72,.16)" stroke-width="7"/><circle id="arc" cx="33" cy="33" r="27" fill="none" stroke="#2E3348" stroke-width="7" stroke-linecap="round" stroke-dasharray="169.6" stroke-dashoffset="${(169.6 * (1 - f)).toFixed(1)}" transform="rotate(-90 33 33)"/><text id="cd" x="33" y="38" text-anchor="middle" font-size="13" font-weight="800" fill="#2E3348">${mmss(leftSecs())}</text></svg>`;};
+const tick = (key, on) => `<span class="tick">${icon('i-check')}</span>`;
+
+function today() {
+  const p = per(), aut = S.profile !== 'adhd', all = p.today.every((_, i) => S.done['t' + i]);
+  const change = aut && !S.handled[p.inbox.find(x => x.kind === 'change').id] ? `<div class="c" style="border:1.5px solid var(--navy)"><div class="kind">Heads-up</div><h3>${esc(p.inbox.find(x => x.kind === 'change').t)}</h3><p>Check it now so it doesn’t surprise you on the day.</p><div class="btns"><button class="b" data-a="open" data-v="${p.inbox.find(x => x.kind === 'change').id}">See the change</button></div></div>` : '';
+  return `<p class="lede">Good morning, ${esc(S.name)}. ${aut ? 'Here is your day, in order.' : 'Three things today.'}</p>
+  <button class="c y" data-a="sub" data-v="next" style="display:block;width:100%;text-align:left"><div class="row">${ring()}<div><h3>Leave in ${Math.ceil(leftSecs() / 60)} minutes</h3><p>${esc(p.next.title)} at ${p.next.time}. Bring: ${esc(p.next.prep[0].toLowerCase())}.</p></div></div></button>
+  ${change}
+  <div class="c n"><h3>Free until ${p.free.until}</h3><p>${p.free.len} before ${esc(p.free.before)}. One thing that fits: ${esc(p.free.idea.toLowerCase())}, about ${p.free.mins}.</p><div class="btns"><button class="b y" data-a="toast" data-v="Focus timer started: ${p.free.mins} (demo)">Start ${p.free.mins}</button></div></div>
+  <div class="c">${p.today.map((t, i) => `<button class="li ${S.done['t' + i] ? 'done' : ''}" data-a="done" data-v="t${i}" style="width:100%;text-align:left">${tick()}<b>${t[0]}</b><span>${esc(t[1])}</span></button>`).join('')}
+  ${all ? `<div class="cele"><b>All done for today</b><p>Nice one, ${esc(S.name)}. No streaks to keep, just a good day.</p></div>` : ''}</div>`;
+}
+function inbox() {
+  const p = per(), items = p.inbox.filter(x => !S.handled[x.id] && (S.filter === 'All' || x.tag === S.filter));
+  const count = p.inbox.filter(x => !S.handled[x.id]).length;
+  return `<div class="chips">${['All', 'Needs reply', 'Dates', 'Money', 'Changes'].map(f => `<button data-a="filter" data-v="${f}" aria-pressed="${S.filter === f}">${f}${f === 'All' ? ' ' + count : ''}</button>`).join('')}</div>
+  ${items.length ? items.map(card).join('') : `<div class="cele"><b>Inbox clear</b><p>Nothing waiting. New items appear here as they arrive.</p></div>`}`;
+}
+function card(x) {
+  let a = '';
+  if (x.kind === 'date') a = `<button class="b" data-a="adddiary" data-v="${x.id}">Add to diary</button><button class="b o" data-a="dismiss" data-v="${x.id}">Dismiss</button>`;
+  if (x.kind === 'reply') a = `<button class="b" data-a="open" data-v="${x.id}">${S.profile === 'adhd' ? 'Draft reply' : 'What do they want?'}</button><button class="b o" data-a="dismiss" data-v="${x.id}">Dismiss</button>`;
+  if (x.kind === 'money') a = `<button class="b" data-a="remind" data-v="${x.id}">Remind me ${esc(x.remind)}</button><button class="b o" data-a="dismiss" data-v="${x.id}">Dismiss</button>`;
+  if (x.kind === 'change') a = `<button class="b" data-a="fix" data-v="${x.id}">Update my diary</button><button class="b o" data-a="open" data-v="${x.id}">Details</button>`;
+  return `<div class="c fade"><div class="kind">${x.tag}</div><h3>${esc(x.t)}</h3><p>${esc(x.p)}</p><p class="src">From: ${esc(x.src)}</p><div class="btns">${a}</div></div>`;
+}
+function add() {
+  const p = per();
+  return `<p class="lede">Send it anything. It pulls out dates, to-dos and replies.</p>
+  <div class="cap">
+    <button data-a="cap" data-v="mail">${icon('i-mail', 'ic')}Forward an email<small>To ${esc(S.name.toLowerCase())}@forward.thrive</small></button>
+    <button data-a="cap" data-v="share">${icon('i-share', 'ic')}Share<small>From WhatsApp, Messages or a screenshot</small></button>
+    <button data-a="cap" data-v="photo">${icon('i-cam', 'ic')}Snap a letter<small>School, NHS, bills</small></button>
+    <button data-a="cap" data-v="voice">${icon('i-mic', 'ic')}Speak a note<small>A brain dump, sorted</small></button>
+  </div>
+  <div class="c n"><h3>Auto-forward is on</h3><p>School, GP and any sender you pick arrive here on their own. Change them in Settings.</p></div>`;
+}
+function diary() {
+  const days = [['Mon', '7'], ['Tue', '8'], ['Wed', '9'], ['Thu', '10'], ['Fri', '11'], ['Sat', '12'], ['Sun', '13']];
+  const live = S.diary.filter(d => !d.gone);
+  const sel = live.filter(d => d.day === S.day);
+  const later = live.filter(d => !days.some(w => d.day === w[0] + ' ' + w[1]));
+  const j = per().job, n = j.steps.filter((_, i) => S.steps[i]).length;
+  return `<div class="week">${days.map(w => {const k = w[0] + ' ' + w[1]; return `<button data-a="day" data-v="${k}" aria-pressed="${S.day === k}">${w[0][0]}<b>${w[1]}</b>${live.some(d => d.day === k) ? '<span class="dot"></span>' : ''}</button>`;}).join('')}</div>
+  <p class="dh">${S.day === 'Tue 8' ? 'Today, Tue 8 Dec' : S.day + ' Dec'}</p>
+  <div class="c">${sel.length ? sel.map(d => `<div class="li" style="grid-template-columns:56px minmax(0,1fr)"><b>${d.time}</b><span>${esc(d.text)}${d.isNew ? '<span class="tagn">New</span>' : ''}${d.note ? `<br><small style="color:var(--muted)">${esc(d.note)}</small>` : ''}</span></div>`).join('') : '<p>Nothing in the diary. A free day.</p>'}</div>
+  <button class="c" data-a="sub" data-v="job" style="display:block;width:100%;text-align:left"><div class="kind">Broken down</div><h3>${esc(j.t)}</h3><p>${n} of ${j.steps.length} small steps done. Next: ${esc((j.steps.find((_, i) => !S.steps[i]) || ['All done'])[0].toLowerCase())}</p><div class="bar"><i style="width:${n / j.steps.length * 100}%"></i></div></button>
+  ${later.length ? `<p class="dh">Coming up</p><div class="c">${later.map(d => `<div class="li" style="grid-template-columns:76px minmax(0,1fr)"><b>${d.day}</b><span>${d.time !== 'All day' ? d.time + ' ' : ''}${esc(d.text)}${d.isNew ? '<span class="tagn">New</span>' : ''}</span></div>`).join('')}</div>` : ''}
+  <p class="mini">Saved to the calendar already on your phone</p>`;
+}
+function care() {
+  const c = per().care;
+  return `<div class="c n"><div class="kind" style="color:#C9CCD8">Next Thrive appointment</div><h3>${esc(c.appt)}</h3><p>${esc(c.when)}<br>${esc(c.where)}</p><div class="btns"><button class="b y" data-a="toast" data-v="Leave-by alert set for ${esc(c.when.split(',')[0])}">Set leave-by alert</button><button class="b w" data-a="toast" data-v="Calling Thrive on 0333 335 7558 (demo)">Call Thrive</button></div></div>
+  ${c.meds ? `<div class="c"><div class="kind">Medication</div><div class="li" style="grid-template-columns:56px minmax(0,1fr)"><b>08:00</b><span>Morning dose, reminder on</span></div><div class="li" style="grid-template-columns:56px minmax(0,1fr)"><b>18:00</b><span>Evening dose, reminder on</span></div><div class="li" style="grid-template-columns:56px minmax(0,1fr)"><b>5 days</b><span>Until your prescription runs out</span></div><div class="btns"><button class="b" data-a="reorder">${S.reordered ? 'Request sent' : 'Ask Thrive to reorder'}</button></div></div>`
+  : `<div class="c"><div class="kind">Support</div><h3>Coaching, every other Wednesday</h3><p>Next session Wed 16 Dec, 16:00, online. We will remind you the day before and 30 minutes before.</p></div>`}
+  <div class="c"><div class="kind">Your Thrive team</div><p>Questions about your care? Call 0333 335 7558 or send a message, and the patient support team will get back to you.</p><div class="btns"><button class="b o" data-a="toast" data-v="Message to your Thrive team (demo)">Message the team</button></div></div>
+  <button class="c" data-a="sub" data-v="help" style="display:block;width:100%;text-align:left;border:1.5px solid var(--navy)"><h3>Need help right now?</h3><p>Urgent help numbers, one tap away.</p></button>`;
+}
+
+/* ---------- detail screens ---------- */
+function subView() {
+  const p = per(), v = S.sub;
+  if (v === 'next') {
+    const n = p.next;
+    return ['Up next', `<div class="c y"><div class="row">${ring()}<div><h3>${esc(n.title)}, ${n.time}</h3><p>${esc(n.where)}</p></div></div></div>
+    <div class="c"><dl class="kv"><dt>Leave by</dt><dd>In <span id="cd2">${Math.ceil(leftSecs() / 60)}</span> minutes</dd><dt>Getting there</dt><dd>${esc(n.travel)}</dd><dt>Nudges</dt><dd>${S.alert}: 10 minutes before you need to leave, then when it’s time</dd></dl></div>
+    <p class="dh">Bring with you</p><div class="c">${n.prep.map((t, i) => `<button class="li ${S.done['p' + i] ? 'done' : ''}" data-a="done" data-v="p${i}" style="width:100%;text-align:left;grid-template-columns:30px minmax(0,1fr)">${tick()}<span>${esc(t)}</span></button>`).join('')}</div>
+    <p class="mini">From your diary and a reminder email</p>`];
+  }
+  if (v === 'job') {
+    const j = p.job, n = j.steps.filter((_, i) => S.steps[i]).length, mins = j.steps.reduce((a, s) => a + s[1], 0);
+    return ['Break it down', `<div class="c"><h3>${esc(j.t)}</h3><p>${j.steps.length} small steps, about ${mins} minutes in total. Do one now, the rest can wait.</p><div class="bar"><i style="width:${n / j.steps.length * 100}%"></i></div></div>
+    <div class="c">${j.steps.map((s, i) => `<button class="li ${S.steps[i] ? 'done' : ''}" data-a="step" data-v="${i}" style="width:100%;text-align:left;grid-template-columns:30px minmax(0,1fr) 54px">${tick()}<span>${esc(s[0])}</span><b style="text-align:right;color:var(--muted)">${s[1]} min</b></button>`).join('')}</div>
+    ${n === j.steps.length ? `<div class="cele"><b>${esc(j.t)}: done</b><p>That was a big one. Well done.</p></div>` : ''}`];
+  }
+  if (v === 'help') return ['Urgent help', `<div class="c n"><h3>If you or someone else is in danger now</h3><p>Call 999, or go to A&amp;E.</p></div>
+    <div class="c"><dl class="kv"><dt>NHS 111</dt><dd>Call 111 and choose the mental health option, any time</dd><dt>Samaritans</dt><dd>116 123, free, 24 hours a day</dd><dt>Thrive</dt><dd>0333 335 7558, for questions about your Thrive care</dd></dl></div>
+    <p class="lede" style="margin-top:12px">thrive is not an emergency service.</p>`];
+  if (v && v.startsWith('cap-')) return capView(v.slice(4));
+  const x = p.inbox.find(i => i.id === v);
+  if (!x) return ['', ''];
+  if (x.kind === 'change') return ['Change', `<div class="c"><div class="kind">What changed</div><h3>${esc(x.t)}</h3><p>${esc(x.p)}</p><p class="src">From: ${esc(x.src)}</p></div>
+    <div class="c"><dl class="kv"><dt>Before</dt><dd>${esc(x.fix[0])} ${x.fix[1]}</dd><dt>Now</dt><dd>${x.fix[2] === 'cancel' ? 'Cancelled' : esc(x.fix[0]) + ' ' + x.fix[2]}</dd><dt>Your diary</dt><dd>${S.handled[x.id] ? 'Updated' : 'Not updated yet'}</dd></dl>
+    ${S.handled[x.id] ? '' : `<div class="btns"><button class="b" data-a="fix" data-v="${x.id}">Update my diary</button></div>`}</div>`];
+  return [S.profile === 'adhd' ? 'Reply' : 'Decode', `<div class="c"><div class="kind">The message</div><div class="quote">${esc(x.msg)}</div><p class="src">From: ${esc(x.src)}</p></div>
+    <div class="c"><div class="kind">In plain words</div><dl class="kv"><dt>They want</dt><dd>${esc(x.want)}</dd><dt>Reply needed</dt><dd>${esc(x.need)}</dd><dt>By</dt><dd>${esc(x.by)}</dd></dl></div>
+    <div class="c"><div class="kind">Your draft</div><div class="chips">${Object.keys(x.drafts).map(t => `<button data-a="tone" data-v="${t}" aria-pressed="${S.tone === t}">${t}</button>`).join('')}</div>
+    <div class="draft">${esc(x.drafts[S.tone] || x.drafts.Neutral)}</div>
+    <div class="btns"><button class="b" data-a="send" data-v="${x.id}">Open in my mail app</button></div></div>
+    <p class="mini">Nothing is sent without your tap</p>`];
+}
+function capView(k) {
+  const p = per();
+  if (!S.capDone) return ['Add', `<div class="spin"></div><p class="lede" style="text-align:center">${k === 'voice' ? 'Listening… then sorting your note' : k === 'photo' ? 'Reading the letter…' : 'Reading what you sent…'}</p>`];
+  if (k === 'voice') return ['Add', `<div class="c"><div class="kind">You said</div><div class="quote">“${esc(p.voice.join(', ').toLowerCase())}”</div></div>
+    <div class="c"><div class="kind">Sorted into ${p.voice.length} to-dos</div>${p.voice.map(t => `<div class="li" style="grid-template-columns:30px minmax(0,1fr)">${tick()}<span>${esc(t)}</span></div>`).join('')}
+    <div class="btns"><button class="b" data-a="capok" data-v="voice">Add to my list</button></div></div>`];
+  const ph = k === 'share' ? p.shared : p.photo;
+  return ['Add', `<div class="c"><div class="kind">${k === 'photo' ? 'From your photo' : k === 'mail' ? 'From your forwarded email' : 'From what you shared'}</div><h3>${esc(ph[0])}</h3><p>${esc(ph[1])}</p></div>
+    <div class="btns"><button class="b" data-a="capok" data-v="${k}">Add to diary</button><button class="b o" data-a="tab" data-v="add">Cancel</button></div>`];
+}
+function settings() {
+  const opt = (v, l) => `<button class="opt" data-a="setprof" data-v="${v}" aria-pressed="${S.profile === v}" style="min-height:54px"><span class="radio"></span><b>${l}</b></button>`;
+  return ['Settings', `<div class="c"><div class="kind">Profile</div><h3>${esc(S.name)}</h3><p>Thrive patient plan: free until December 2027</p><p class="src">Access code ${esc(S.code || 'THRIVE-7Q4K')}</p></div>
+    <p class="dh">Tailored for</p>${opt('adhd', 'ADHD')}${opt('autism', 'Autism')}${opt('both', 'Both')}
+    <p class="dh">Comfort</p><div class="c">
+    <button class="sw" data-a="calm"><span><b>Calm mode</b><small>Fewer colours, no motion, gentler nudges</small></span><span class="tg ${S.calm ? 'on' : ''}"></span></button>
+    <div class="sw"><span><b>Nudge style</b><small>${S.alert}</small></span></div>
+    <div class="sw"><span><b>Quiet hours</b><small>21:30 to 07:30</small></span></div></div>
+    <p class="dh">Sources</p><div class="c"><div class="sw"><span><b>${esc(S.mail || 'Gmail')}</b><small>Watching school, GP${S.senders.work ? ' and work' : ''}</small></span></div><div class="sw"><span><b>Forwarding address</b><small>${esc(S.name.toLowerCase())}@forward.thrive</small></span></div></div>
+    <p class="dh">Privacy</p><div class="c"><div class="sw"><span><b>Your data</b><small>Stored in the UK, never sold, never used to train AI</small></span></div><button class="sw" data-a="toast" data-v="Everything deleted (demo, nothing is stored)"><span><b style="color:#B3261E">Delete all my data</b></span></button></div>
+    <p class="dh">Demo controls</p><div class="c"><button class="sw" data-a="persona"><span><b>Switch patient</b><small>Now showing ${S.pk === 'alex' ? 'Alex (ADHD). Tap for Sam (autism)' : 'Sam (autism). Tap for Alex (ADHD)'}</small></span></button></div>
+    <button class="big o" data-a="restart">Restart the demo</button>`];
+}
+
+function render() {
+  clearInterval(timer);
+  scr.classList.toggle('calm', !!S.calm);
+  document.querySelectorAll('#pp button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.p === S.pk)));
+  if (S.onb) {app.innerHTML = onb(); if (S.step === 7) setTimeout(() => {if (S.onb && S.step === 7) {S.onb = false; render(); toast(`Welcome, ${S.name}. Your day is ready.`);}}, 2200); return;}
+  let title, body, back = false;
+  if (S.sub === 'settings') {[title, body] = settings(); back = true;}
+  else if (S.sub) {[title, body] = subView(); back = true;}
+  else {title = TABS.find(t => t[0] === S.tab)[1]; body = {today, inbox, add, diary, care}[S.tab]();}
+  app.innerHTML = `<div class="hd">${back ? `<button class="back" data-a="back">${icon('i-back', 'ic')}${esc(title)}</button>` : `<h2>${esc(title)}</h2>`}<button class="av" data-a="settings" aria-label="Settings">${esc(S.name.slice(0, 1))}${esc(per().initials.slice(1))}</button></div>
+  <div class="bd fade" id="bd">${body}</div>
+  <nav class="tabs" aria-label="App">${TABS.map(t => `<button class="${t[0] === 'add' ? 'add' : ''}" data-a="tab" data-v="${t[0]}" ${!S.sub && S.tab === t[0] ? 'aria-current="page"' : ''} aria-label="${t[1]}">${icon(t[2])}${t[0] === 'add' ? '' : t[1]}</button>`).join('')}</nav>`;
+  if (S.sub && S.sub.startsWith('cap-') && !S.capDone) setTimeout(() => {S.capDone = true; render();}, 1500);
+  timer = setInterval(() => {
+    const s = leftSecs(), cd = document.getElementById('cd'), arc = document.getElementById('arc'), cd2 = document.getElementById('cd2');
+    if (cd) cd.textContent = mmss(s);
+    if (arc) arc.setAttribute('stroke-dashoffset', (169.6 * (1 - s / per().next.leave)).toFixed(1));
+    if (cd2) cd2.textContent = Math.ceil(s / 60);
+  }, 1000);
+}
+
+function act(a, v) {
+  const p = per();
+  const go = () => render();
+  if (a === 'next') {
+    if (S.step === 3) {const nm = document.getElementById('nm'); if (nm && nm.value.trim()) S.name = nm.value.trim().slice(0, 20);}
+    S.step++; return go();
+  }
+  if (a === 'obback') {S.step = Math.max(0, S.step - 1); return go();}
+  if (a === 'auth') {toast(v === 'email' ? 'Email sign-up (demo)' : `Signed in with ${v} (demo)`); S.step++; return go();}
+  if (a === 'sample') {S.code = 'THRIVE-7Q4K'; S.codeErr = false; return go();}
+  if (a === 'verify') {const c = (document.getElementById('code') || {}).value || ''; S.code = c.trim().toUpperCase(); S.codeOk = /^THRIVE-[A-Z0-9]{4}$/.test(S.code); S.codeErr = !S.codeOk; return go();}
+  if (a === 'nocode') {toast('Without a code: the annual plan, coming to the public later'); return;}
+  if (a === 'prof') {S.profile = v; return go();}
+  if (a === 'consent') {S.consent = !S.consent; return go();}
+  if (a === 'mail') {S.mail = v; toast(`${v} connected (demo)`); return go();}
+  if (a === 'sender') {S.senders[v] = !S.senders[v]; return go();}
+  if (a === 'cal') {S.cal = !S.cal; return go();}
+  if (a === 'alert') {S.alert = v; return go();}
+  if (a === 'tab') {S.tab = v; S.sub = null; return go();}
+  if (a === 'sub') {S.sub = v; return go();}
+  if (a === 'back') {S.sub = null; return go();}
+  if (a === 'settings') {S.sub = 'settings'; return go();}
+  if (a === 'done') {S.done[v] = !S.done[v]; return go();}
+  if (a === 'step') {S.steps[v] = !S.steps[v]; return go();}
+  if (a === 'filter') {S.filter = v; return go();}
+  if (a === 'open') {S.sub = v; S.tone = 'Neutral'; return go();}
+  if (a === 'tone') {S.tone = v; return go();}
+  if (a === 'dismiss') {S.handled[v] = true; toast('Dismissed'); return go();}
+  if (a === 'send') {S.handled[v] = true; S.sub = null; S.tab = 'inbox'; toast('Draft opened in your mail app (demo)'); return go();}
+  if (a === 'remind') {const x = p.inbox.find(i => i.id === v); S.handled[v] = true; toast(`Reminder set for ${x.remind}`); return go();}
+  if (a === 'adddiary') {const x = p.inbox.find(i => i.id === v); S.handled[v] = true; S.diary.push({day: x.add[0], time: x.add[1], text: x.add[2], note: '', isNew: true, gone: false}); toast(`Added to your diary: ${x.add[0]}`); return go();}
+  if (a === 'fix') {
+    const x = p.inbox.find(i => i.id === v), d = S.diary.find(e => e.day === x.fix[0] && e.time === x.fix[1]);
+    if (d) {if (x.fix[2] === 'cancel') d.gone = true; else {d.time = x.fix[2]; d.isNew = true; d.note = 'Moved from ' + x.fix[1];}}
+    S.handled[v] = true; toast(x.fix[2] === 'cancel' ? 'Removed from your diary' : `Moved to ${x.fix[2]} in your diary`); return go();
+  }
+  if (a === 'day') {S.day = v; return go();}
+  if (a === 'cap') {S.sub = 'cap-' + v; S.capDone = false; return go();}
+  if (a === 'capok') {
+    if (v === 'voice') toast(`${p.voice.length} to-dos added`);
+    else {const e = v === 'share' ? p.shared[2] : p.photo[2]; S.diary.push({day: e[0], time: e[1], text: e[2], note: '', isNew: true, gone: false}); toast(`Added to your diary: ${e[0]}`);}
+    S.sub = null; S.tab = 'diary'; return go();
+  }
+  if (a === 'reorder') {S.reordered = true; toast('Sent to your Thrive team. They’ll confirm by message (demo)'); return go();}
+  if (a === 'setprof') {S.profile = v; toast(`Tailored for ${v === 'adhd' ? 'ADHD' : v === 'autism' ? 'autism' : 'ADHD and autism'}`); return go();}
+  if (a === 'calm') {S.calm = !S.calm; return go();}
+  if (a === 'restart') {S = fresh(S.pk, true); return go();}
+  if (a === 'persona') {S = fresh(S.pk === 'alex' ? 'sam' : 'alex', false); S.code = 'THRIVE-7Q4K'; S.mail = 'Gmail'; toast(`Now showing ${S.name}`); return go();}
+  if (a === 'toast') {toast(v); return;}
+}
+
+app.addEventListener('click', e => {const el = e.target.closest('[data-a]'); if (el && !el.disabled) act(el.dataset.a, el.dataset.v);});
+app.addEventListener('keydown', e => {if (e.key === 'Enter' && e.target.id === 'code') act('verify');});
+document.querySelectorAll('#pp button').forEach(b => b.addEventListener('click', () => {S = fresh(b.dataset.p, S.onb); render();}));
+document.getElementById('rs-ob').addEventListener('click', () => {S = fresh(S.pk, true); render();});
+document.getElementById('rs-app').addEventListener('click', () => {S = fresh(S.pk, false); S.code = 'THRIVE-7Q4K'; S.mail = 'Gmail'; render();});
+
+S = fresh('alex', true);
+render();
+}
+</script>
+</body>
+</html>
