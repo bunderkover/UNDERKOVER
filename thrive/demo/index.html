@@ -35,7 +35,7 @@ input{font:inherit}
 .sb{display:flex;justify-content:space-between;align-items:center;padding:15px 28px 4px;font-weight:700;font-size:14px;flex:none}
 .sb svg{height:12px}
 @media(max-width:900px){.panel{display:none}}
-@media(max-width:500px){body{padding:0;display:block;height:100%}.phone{width:100%;height:100%;max-height:none;border-radius:0;padding:0;box-shadow:none}.scr{border-radius:0;padding-top:env(safe-area-inset-top)}.isl,.sb{display:none}}
+@media(max-width:500px){.toast{top:calc(env(safe-area-inset-top) + 10px)}body{padding:0;display:block;height:100%}.phone{width:100%;height:100%;max-height:none;border-radius:0;padding:0;box-shadow:none}.scr{border-radius:0;padding-top:env(safe-area-inset-top)}.isl,.sb{display:none}}
 #app{flex:1;display:flex;flex-direction:column;min-height:0}
 .hd{display:flex;align-items:center;justify-content:space-between;padding:8px 18px 6px;flex:none}
 .hd h2{margin:0;font-size:26px;font-weight:800;letter-spacing:-.02em}
@@ -127,7 +127,7 @@ input{font:inherit}
 .draft{background:#fff;border:1.5px solid #CFC8B1;border-radius:14px;padding:13px;font-size:14.5px;margin-top:8px;white-space:pre-line}
 .kv{display:grid;grid-template-columns:96px minmax(0,1fr);gap:6px 10px;margin-top:8px;font-size:14px}
 .kv dt{font-weight:800}.kv dd{margin:0;color:#3A3F55}
-.toast{position:absolute;left:16px;right:16px;bottom:96px;background:var(--navy);color:#fff;border-radius:16px;padding:13px 16px;font-weight:700;font-size:14px;box-shadow:0 10px 24px rgba(0,0,0,.25);z-index:20;opacity:0;transform:translateY(10px);transition:.25s;pointer-events:none}
+.toast{position:absolute;left:16px;right:16px;top:58px;background:var(--navy);color:#fff;border-radius:16px;padding:13px 16px;font-weight:700;font-size:14px;box-shadow:0 10px 24px rgba(0,0,0,.25);z-index:20;opacity:0;transform:translateY(-10px);transition:.25s;pointer-events:none}
 .toast.on{opacity:1;transform:none}
 .spin{width:54px;height:54px;border-radius:50%;border:5px solid var(--line);border-top-color:var(--navy);animation:sp 1s linear infinite;margin:24px auto 12px}
 @keyframes sp{to{transform:rotate(360deg)}}
@@ -137,6 +137,21 @@ input{font:inherit}
 .calm .tabs .add svg{box-shadow:none}
 .calm *{animation:none!important;transition:none!important}
 .mini{font-size:12.5px;color:var(--soft);text-align:center;margin-top:14px}
+.hd .lt{display:flex;align-items:center;gap:2px;min-width:0}
+.hd .t2{font-size:21px}
+.iconb{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;margin-left:-10px}
+.iconb svg{width:26px;height:26px;stroke:var(--navy);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.hd .rt{display:flex;gap:8px;align-items:center;flex:none}
+.av{width:40px;height:40px}
+.av.tl{background:#fff;color:var(--navy);box-shadow:inset 0 0 0 1.5px var(--line)}
+button:active:not(:disabled){transform:scale(.97)}
+.hs{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:6px -16px 0;padding:0 16px 4px;scrollbar-width:none}
+.hs::-webkit-scrollbar{display:none}
+.hs button{flex:none;width:150px;scroll-snap-align:start;background:#fff;border-radius:18px;padding:14px;text-align:left;font-weight:800;font-size:14.5px;box-shadow:0 1px 0 var(--line);min-height:92px}
+.hs button small{display:block;font-weight:500;color:var(--muted);font-size:12.5px;margin-top:4px}
+.hs button.all{background:var(--navy);color:#fff}.hs button.all small{color:#C9CCD8}
+.scr.dark .sb{background:var(--navy);color:#fff}.scr.dark .sb svg g{fill:#fff}.scr.dark .sb svg>rect{stroke:#fff}
+.tabs .add{color:var(--navy)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -263,7 +278,7 @@ function onb() {
   if (s === 2) h = `<h2>Your Thrive access code</h2><p class="lede">Thrive emailed you a code with your assessment booking. It unlocks 12 months free.</p>
     <label class="fld">Access code<input id="code" autocomplete="off" placeholder="THRIVE-XXXX" value="${esc(S.code)}"></label>
     ${S.codeErr ? '<p class="err">That code doesn’t look right. Codes start with THRIVE-.</p>' : ''}${S.codeOk ? '<p class="okm">Code accepted: free until December 2027</p>' : ''}
-    <button class="b o" data-a="sample" style="margin-top:12px">Use the sample code</button>
+    ${S.codeOk ? '' : '<button class="b o" data-a="sample" style="margin-top:12px">Use the sample code</button>'}
     <div class="sp"></div>
     ${S.codeOk ? '<button class="big" data-a="next">Continue</button>' : '<button class="big n" data-a="verify">Check code</button>'}
     <button class="big o" data-a="nocode">I don’t have a code</button>`;
@@ -323,7 +338,7 @@ function card(x) {
   if (x.kind === 'reply') a = `<button class="b" data-a="open" data-v="${x.id}">${S.profile === 'adhd' ? 'Draft reply' : 'What do they want?'}</button><button class="b o" data-a="dismiss" data-v="${x.id}">Dismiss</button>`;
   if (x.kind === 'money') a = `<button class="b" data-a="remind" data-v="${x.id}">Remind me ${esc(x.remind)}</button><button class="b o" data-a="dismiss" data-v="${x.id}">Dismiss</button>`;
   if (x.kind === 'change') a = `<button class="b" data-a="fix" data-v="${x.id}">Update my diary</button><button class="b o" data-a="open" data-v="${x.id}">Details</button>`;
-  return `<div class="c fade"><div class="kind">${x.tag}</div><h3>${esc(x.t)}</h3><p>${esc(x.p)}</p><p class="src">From: ${esc(x.src)}</p><div class="btns">${a}</div></div>`;
+  return `<div class="c fade"><div class="kind">${({Dates: 'Date', Changes: 'Change'})[x.tag] || x.tag}</div><h3>${esc(x.t)}</h3><p>${esc(x.p)}</p><p class="src">From: ${esc(x.src)}</p><div class="btns">${a}</div></div>`;
 }
 function add() {
   const p = per();
@@ -485,7 +500,7 @@ function toolsView() {
   const lab = {adhd: 'For ADHD', autism: 'For autism', both: 'For everyone'};
   return ['Tools', `<p class="lede">Eighteen small tools. The ones for your profile come first.</p>${first.map(g => `<p class="dh">${lab[g]}</p><div class="cap" style="margin-top:6px">${TOOLS.filter(t => t[3] === g).map(t => `<button data-a="tool" data-v="${t[0]}" style="min-height:96px">${esc(t[1])}${t[0] === 'focus' || t[0] === 'energy' ? '<span class="tagn">V2</span>' : ''}<small>${esc(t[2])}</small></button>`).join('')}</div>`).join('')}`];
 }
-const favGrid = () => `<p class="dh">Your tools</p><div class="cap" style="margin-top:6px">${FAV[S.profile].map(id => {const t = TOOLS.find(x => x[0] === id); return `<button data-a="tool" data-v="${id}" style="min-height:84px">${esc(t[1])}<small>${esc(t[2])}</small></button>`;}).join('')}</div><button class="big o" data-a="sub" data-v="tools" style="margin-top:10px">All 18 tools</button>`;
+const favGrid = () => `<p class="dh">Your tools</p><div class="hs">${FAV[S.profile].map(id => {const t = TOOLS.find(x => x[0] === id); return `<button data-a="tool" data-v="${id}">${esc(t[1])}<small>${esc(t[2])}</small></button>`;}).join('')}<button class="all" data-a="sub" data-v="tools">All 18 tools<small>Scripts, timers, routines and more</small></button></div>`;
 const tk = () => `<span class="tick">${icon('i-check')}</span>`;
 function toolView(id) {
   const x = TX[S.pk], p = per(), t = TOOLS.find(a => a[0] === id), T = t[1];
@@ -534,7 +549,7 @@ function toolView(id) {
   }
   if (id === 'scripts') {
     if (S.script != null) {const s = SCRIPTS[S.script]; return [s[0], `<p class="lede">Edit it to sound like you. Read it out, or keep it open during the call.</p><textarea id="scr" class="draft" style="width:100%;min-height:170px;font:inherit;font-size:16px">${esc(s[1].replace('{n}', S.name).replace('{reason}', 'a repeat prescription').replace('{date}', 'Saturday'))}</textarea><div class="btns"><button class="b" data-a="copy">Copy</button><button class="b o" data-a="scriptback">All scripts</button></div>`];}
-    return [T, `<p class="lede">Ready-made words for calls and awkward moments.</p>${SCRIPTS.map((s, i) => `<button class="c" data-a="script" data-v="${i}" style="display:block;width:100%;text-align:left"><h3>${s[0]}</h3><p>${esc(s[1].slice(0, 62))}…</p></button>`).join('')}`];
+    return [T, `<p class="lede">Ready-made words for calls and awkward moments.</p>${SCRIPTS.map((s, i) => `<button class="c" data-a="script" data-v="${i}" style="display:block;width:100%;text-align:left"><h3>${s[0]}</h3><p>${esc(s[1].replace('{n}', S.name).replace('{reason}', 'a repeat prescription').replace('{date}', 'Saturday').slice(0, 64))}…</p></button>`).join('')}`];
   }
   if (id === 'prep') {
     const m = x.prep, n = p.next;
@@ -553,7 +568,7 @@ function toolView(id) {
     ${e ? (e <= 2 ? `<div class="c n"><h3>Low battery day</h3><p>${S.pk === 'alex' ? 'Move the evening routine later and skip extras.' : 'Move the food shop to tomorrow and add 30 minutes of quiet after the GP.'}</p><div class="btns"><button class="b y" data-a="toast" data-v="Plan lightened: one item moved, quiet time added">Lighten my day</button></div></div>` : `<div class="c y"><h3>${e >= 4 ? 'Good energy today' : 'Steady'}</h3><p>Your plan fits. A short break after your busiest item will help it stay that way.</p></div>`) : ''}`];
   }
   if (id === 'card') {
-    if (S.cardShow) return ['', `<div style="background:var(--y);border-radius:24px;padding:28px 22px;margin-top:10px"><p style="font-size:28px;font-weight:800;line-height:1.15;letter-spacing:-.02em;margin:0">I need a few minutes of quiet. I’m OK.</p><p style="font-size:19px;margin:14px 0 0">Please don’t touch me or ask questions right now. I’ll talk when I’m ready.</p></div><button class="big n" data-a="cardhide">Done</button>`];
+    if (S.cardShow) return ['Shutdown card', `<div style="background:var(--y);border-radius:24px;padding:28px 22px;margin-top:10px"><p style="font-size:28px;font-weight:800;line-height:1.15;letter-spacing:-.02em;margin:0">I need a few minutes of quiet. I’m OK.</p><p style="font-size:19px;margin:14px 0 0">Please don’t touch me or ask questions right now. I’ll talk when I’m ready.</p></div><button class="big n" data-a="cardhide">Done</button>`];
     return [T, `<p class="lede">For moments when talking is too much. Show it to someone, or just follow your steps.</p>
     <button class="big" data-a="cardshow">Show my card</button>
     <div class="c"><div class="kind">My steps</div>${['Headphones on', 'Find a quiet spot or step outside', 'Breathe out longer than you breathe in', `Text ${S.pk === 'alex' ? 'Jo' : 'Mia'}: “Need some quiet, I’m OK”`].map((s, i) => `<button class="li ${S.done['cd' + i] ? 'done' : ''}" data-a="done" data-v="cd${i}" style="width:100%;text-align:left;grid-template-columns:30px minmax(0,1fr)">${tk()}<span>${esc(s)}</span></button>`).join('')}</div>
@@ -593,6 +608,7 @@ function toolView(id) {
 function render() {
   clearInterval(timer);
   scr.classList.toggle('calm', !!S.calm);
+  scr.classList.toggle('dark', !!(S.onb && S.step === 0) || (S.sub === 'tool-card' && S.cardShow && false));
   document.querySelectorAll('#pp button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.p === S.pk)));
   if (S.onb) {app.innerHTML = onb(); if (S.step === 7) setTimeout(() => {if (S.onb && S.step === 7) {S.onb = false; render(); toast(`Welcome, ${S.name}. Your day is ready.`);}}, 2200); return;}
   let title, body, back = false;
@@ -601,9 +617,9 @@ function render() {
   else if (S.sub && S.sub.startsWith('tool-')) {[title, body] = toolView(S.sub.slice(5)); back = true;}
   else if (S.sub) {[title, body] = subView(); back = true;}
   else {title = TABS.find(t => t[0] === S.tab)[1]; body = {today, inbox, add, diary, care}[S.tab]();}
-  app.innerHTML = `<div class="hd">${back ? `<button class="back" data-a="back">${icon('i-back', 'ic')}${esc(title)}</button>` : `<h2>${esc(title)}</h2>`}<span style="display:flex;gap:8px;align-items:center"><button class="av" data-a="sub" data-v="tools" aria-label="Tools" style="background:var(--y);color:var(--navy)"><svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></button><button class="av" data-a="settings" aria-label="Settings">${esc(S.name.slice(0, 1))}${esc(per().initials.slice(1))}</button></span></div>
+  app.innerHTML = `<div class="hd">${back ? `<div class="lt"><button class="iconb" data-a="back" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h2 class="t2">${esc(title)}</h2></div>` : `<h2>${esc(title)}</h2>`}<span class="rt"><button class="av tl" data-a="sub" data-v="tools" aria-label="Tools"><svg viewBox="0 0 24 24" style="width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></button><button class="av" data-a="settings" aria-label="Settings">${esc(S.name.slice(0, 1))}${esc(per().initials.slice(1))}</button></span></div>
   <div class="bd fade" id="bd">${body}</div>
-  <nav class="tabs" aria-label="App">${TABS.map(t => `<button class="${t[0] === 'add' ? 'add' : ''}" data-a="tab" data-v="${t[0]}" ${!S.sub && S.tab === t[0] ? 'aria-current="page"' : ''} aria-label="${t[1]}">${icon(t[2])}${t[0] === 'add' ? '' : t[1]}</button>`).join('')}</nav>`;
+  <nav class="tabs" aria-label="App">${TABS.map(t => `<button class="${t[0] === 'add' ? 'add' : ''}" data-a="tab" data-v="${t[0]}" ${!S.sub && S.tab === t[0] ? 'aria-current="page"' : ''} aria-label="${t[1]}">${icon(t[2])}${t[1]}</button>`).join('')}</nav>`;
   if (S.sub && S.sub.startsWith('cap-') && !S.capDone) setTimeout(() => {S.capDone = true; render();}, 1500);
   timer = setInterval(() => {
     const s = leftSecs(), cd = document.getElementById('cd'), arc = document.getElementById('arc'), cd2 = document.getElementById('cd2');
@@ -623,7 +639,7 @@ function act(a, v) {
   }
   if (a === 'obback') {S.step = Math.max(0, S.step - 1); return go();}
   if (a === 'auth') {toast(v === 'email' ? 'Email sign-up (demo)' : `Signed in with ${v} (demo)`); S.step++; return go();}
-  if (a === 'sample') {S.code = 'THRIVE-7Q4K'; S.codeErr = false; return go();}
+  if (a === 'sample') {S.code = 'THRIVE-7Q4K'; S.codeErr = false; S.codeOk = true; return go();}
   if (a === 'verify') {const c = (document.getElementById('code') || {}).value || ''; S.code = c.trim().toUpperCase(); S.codeOk = /^THRIVE-[A-Z0-9]{4}$/.test(S.code); S.codeErr = !S.codeOk; return go();}
   if (a === 'nocode') {toast('Without a code: the annual plan, coming to the public later'); return;}
   if (a === 'prof') {S.profile = v; return go();}
